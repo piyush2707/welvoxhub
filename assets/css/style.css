@@ -143,6 +143,8 @@ a {
   letter-spacing: 1px;
 }
 
+/* MAIN HEADLINE */
+
 .hero h1 {
   font-family: var(--heading);
   font-size: clamp(90px, 17vw, 220px);
@@ -153,28 +155,24 @@ a {
   animation: reveal-up 1s both;
 }
 
-/* DISCOVER WORD */
-
 .discover-word {
   display: inline-block;
   white-space: nowrap;
 }
 
-/* ACTUAL WELVOX SVG IMAGE */
+/* LARGER WELVOX LOGO */
 
 .discover-mark {
   display: inline-block;
-  width: .43em;
-  height: .43em;
+  width: .62em;
+  height: .62em;
   object-fit: contain;
   vertical-align: .02em;
-  margin-left: .16em;
+  margin-left: .18em;
   animation: welvox-roll 5s linear infinite;
   transform-origin: center center;
   will-change: transform;
 }
-
-/* SECOND HEADLINE LINE */
 
 .outline-text {
   color: transparent;
@@ -479,10 +477,12 @@ a {
     letter-spacing: -.095em;
   }
 
+  /* MOBILE LOGO SIZE */
+
   .discover-mark {
-    width: .35em;
-    height: .35em;
-    margin-left: .13em;
+    width: .52em;
+    height: .52em;
+    margin-left: .14em;
     vertical-align: .02em;
   }
 
