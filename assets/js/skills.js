@@ -1,7 +1,7 @@
 
 /* =========================================
    WELVOXHUB — SKILLS LIBRARY
-   Enhanced Resource Cards
+   Advanced Discovery + Final Polish
    ========================================= */
 
 const grid = document.getElementById("resourceGrid");
@@ -13,6 +13,7 @@ const empty = document.getElementById("emptyState");
 
 let resources = [];
 let currentPage = 1;
+let loadFailed = false;
 
 const PAGE_SIZE = 24;
 
@@ -20,9 +21,9 @@ const PAGE_SIZE = 24;
    STYLES
    ========================================= */
 
-const libraryStyles = document.createElement("style");
+const styles = document.createElement("style");
 
-libraryStyles.textContent = `
+styles.textContent = `
   .library-controls {
     display: flex;
     flex-wrap: wrap;
@@ -30,7 +31,8 @@ libraryStyles.textContent = `
     margin: 18px 0 25px;
   }
 
-  .library-controls select {
+  .library-controls select,
+  .library-controls button {
     min-height: 42px;
     border: 1px solid rgba(23,23,23,.18);
     background: #f2f0e9;
@@ -40,6 +42,35 @@ libraryStyles.textContent = `
     color: #171717;
     border-radius: 0;
     max-width: 100%;
+  }
+
+  .library-controls select {
+    cursor: pointer;
+  }
+
+  .library-controls select:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  .library-controls button {
+    background: #171717;
+    color: #f2f0e9;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s ease;
+  }
+
+  .library-controls button:hover {
+    background: transparent;
+    color: #171717;
+  }
+
+  .library-controls select:focus-visible,
+  .library-controls button:focus-visible,
+  .load-more-button:focus-visible {
+    outline: 2px solid #52732c;
+    outline-offset: 3px;
   }
 
   .resource-card {
@@ -137,6 +168,12 @@ libraryStyles.textContent = `
     overflow-wrap: anywhere;
   }
 
+  .resource-link {
+    display: inline-block;
+    margin-right: 12px;
+    margin-top: 10px;
+  }
+
   .load-more-button {
     display: block;
     margin: 35px auto 0;
@@ -156,16 +193,18 @@ libraryStyles.textContent = `
     color: #171717;
   }
 
-  .load-more-button:focus-visible,
-  .library-controls select:focus-visible {
-    outline: 2px solid #52732c;
-    outline-offset: 3px;
+  .library-status {
+    margin: 12px 0;
+    color: #77766f;
+    font-size: 11px;
+    line-height: 1.6;
   }
 
-  .resource-link {
-    display: inline-block;
-    margin-right: 12px;
-    margin-top: 10px;
+  .library-error {
+    padding: 20px;
+    border: 1px solid rgba(237,91,69,.4);
+    color: #a33b2d;
+    line-height: 1.6;
   }
 
   @media (max-width: 650px) {
@@ -173,7 +212,8 @@ libraryStyles.textContent = `
       flex-direction: column;
     }
 
-    .library-controls select {
+    .library-controls select,
+    .library-controls button {
       width: 100%;
     }
 
@@ -189,59 +229,10 @@ libraryStyles.textContent = `
   }
 `;
 
-document.head.appendChild(libraryStyles);
+document.head.appendChild(styles);
 
 /* =========================================
-   CREATE SORT CONTROL
-   ========================================= */
-
-const controls = document.createElement("div");
-controls.className = "library-controls";
-
-const sort = document.createElement("select");
-sort.id = "sortFilter";
-sort.setAttribute("aria-label", "Sort resources");
-
-const sortOptions = [
-  ["name-asc", "Name: A to Z"],
-  ["name-desc", "Name: Z to A"],
-  ["category", "Category"]
-];
-
-sortOptions.forEach(([value, label]) => {
-  const option = document.createElement("option");
-  option.value = value;
-  option.textContent = label;
-  sort.appendChild(option);
-});
-
-controls.appendChild(sort);
-
-const filterRow = document.querySelector(".filter-row");
-
-if (filterRow) {
-  filterRow.insertAdjacentElement("afterend", controls);
-} else if (grid) {
-  grid.insertAdjacentElement("beforebegin", controls);
-}
-
-/* =========================================
-   CREATE LOAD MORE BUTTON
-   ========================================= */
-
-const loadMoreButton = document.createElement("button");
-
-loadMoreButton.type = "button";
-loadMoreButton.className = "load-more-button";
-loadMoreButton.textContent = "Load more resources ↓";
-loadMoreButton.hidden = true;
-
-if (grid) {
-  grid.insertAdjacentElement("afterend", loadMoreButton);
-}
-
-/* =========================================
-   RESOURCE HELPERS
+   HELPERS
    ========================================= */
 
 function getItemName(item) {
@@ -272,10 +263,7 @@ function safeText(value) {
   }
 
   if (Array.isArray(value)) {
-    return value
-      .filter(Boolean)
-      .map(String)
-      .join(", ");
+    return value.filter(Boolean).map(String).join(", ");
   }
 
   if (typeof value === "object") {
@@ -283,6 +271,26 @@ function safeText(value) {
   }
 
   return String(value);
+}
+
+function getFieldValues(item, keys) {
+  const values = [];
+
+  keys.forEach(key => {
+    const value = item[key];
+
+    if (Array.isArray(value)) {
+      value.forEach(entry => {
+        const text = safeText(entry);
+        if (text) values.push(text);
+      });
+    } else {
+      const text = safeText(value);
+      if (text) values.push(text);
+    }
+  });
+
+  return [...new Set(values)];
 }
 
 function getSafeUrl(value) {
@@ -300,6 +308,59 @@ function getSafeUrl(value) {
   }
 
   return "";
+}
+
+/* =========================================
+   DATA FIELD DEFINITIONS
+   ========================================= */
+
+const COMPATIBILITY_FIELDS = [
+  "compatibility",
+  "supportedAgents",
+  "supportedPlatforms",
+  "agents",
+  "platforms"
+];
+
+const DIFFICULTY_FIELDS = [
+  "difficulty",
+  "skillLevel",
+  "experienceLevel"
+];
+
+function getCompatibility(item) {
+  return getFieldValues(item, COMPATIBILITY_FIELDS);
+}
+
+function getDifficulty(item) {
+  return getFieldValues(item, DIFFICULTY_FIELDS);
+}
+
+/* =========================================
+   EXPLICIT FREE / OPEN SOURCE DATA
+   ========================================= */
+
+function isExplicitlyFree(item) {
+  return (
+    item.isFree === true ||
+    item.free === true ||
+    item.pricing === "free" ||
+    item.price === 0
+  );
+}
+
+function isExplicitlyOpenSource(item) {
+  return (
+    item.isOpenSource === true ||
+    item.openSource === true
+  );
+}
+
+function matchesFreeAndOpenSource(item) {
+  return (
+    isExplicitlyFree(item) &&
+    isExplicitlyOpenSource(item)
+  );
 }
 
 /* =========================================
@@ -338,7 +399,7 @@ function getQuality(item) {
 }
 
 /* =========================================
-   RESOURCE DETAIL URL
+   DETAIL URL
    ========================================= */
 
 function getDetailUrl(item) {
@@ -356,8 +417,147 @@ function getDetailUrl(item) {
 }
 
 /* =========================================
-   DYNAMIC FILTERS
+   CREATE FILTER CONTROL
    ========================================= */
+
+function createSelect(id, label, placeholder) {
+  const select = document.createElement("select");
+
+  select.id = id;
+  select.setAttribute("aria-label", label);
+
+  const option = document.createElement("option");
+  option.value = "all";
+  option.textContent = placeholder;
+
+  select.appendChild(option);
+
+  return select;
+}
+
+const controls = document.createElement("div");
+controls.className = "library-controls";
+
+const sort = createSelect(
+  "sortFilter",
+  "Sort resources",
+  "Sort: Name A to Z"
+);
+
+[
+  ["name-asc", "Name: A to Z"],
+  ["name-desc", "Name: Z to A"],
+  ["category", "Category"],
+  ["difficulty", "Difficulty"]
+].forEach(([value, label]) => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  sort.appendChild(option);
+});
+
+const compatibilityFilter = createSelect(
+  "compatibilityFilter",
+  "Filter by compatibility",
+  "All compatibility"
+);
+
+const difficultyFilter = createSelect(
+  "difficultyFilter",
+  "Filter by difficulty",
+  "All difficulty levels"
+);
+
+const accessFilter = createSelect(
+  "accessFilter",
+  "Filter by free and open source",
+  "All license and pricing"
+);
+
+const clearButton = document.createElement("button");
+clearButton.type = "button";
+clearButton.textContent = "Clear all filters";
+clearButton.setAttribute("aria-label", "Clear all library filters");
+
+controls.append(
+  sort,
+  compatibilityFilter,
+  difficultyFilter,
+  accessFilter,
+  clearButton
+);
+
+const filterRow = document.querySelector(".filter-row");
+
+if (filterRow) {
+  filterRow.insertAdjacentElement("afterend", controls);
+} else if (grid) {
+  grid.insertAdjacentElement("beforebegin", controls);
+}
+
+/* =========================================
+   STATUS MESSAGE
+   ========================================= */
+
+const status = document.createElement("p");
+status.className = "library-status";
+status.setAttribute("role", "status");
+status.setAttribute("aria-live", "polite");
+
+if (count) {
+  count.insertAdjacentElement("afterend", status);
+}
+
+/* =========================================
+   LOAD MORE
+   ========================================= */
+
+const loadMoreButton = document.createElement("button");
+
+loadMoreButton.type = "button";
+loadMoreButton.className = "load-more-button";
+loadMoreButton.textContent = "Load more resources ↓";
+loadMoreButton.hidden = true;
+
+if (grid) {
+  grid.insertAdjacentElement("afterend", loadMoreButton);
+}
+
+/* =========================================
+   POPULATE DYNAMIC FILTERS
+   ========================================= */
+
+function populateSelect(select, values, placeholder, emptyMessage) {
+  select.replaceChildren();
+
+  const first = document.createElement("option");
+  first.value = "all";
+  first.textContent = placeholder;
+
+  select.appendChild(first);
+
+  if (values.length === 0) {
+    const unavailable = document.createElement("option");
+    unavailable.value = "";
+    unavailable.textContent = emptyMessage;
+    unavailable.disabled = true;
+
+    select.appendChild(unavailable);
+    select.disabled = true;
+    return;
+  }
+
+  select.disabled = false;
+
+  values.forEach(value => {
+    const option = document.createElement("option");
+
+    option.value = value;
+    option.textContent = formatLabel(value);
+
+    select.appendChild(option);
+  });
+}
 
 function populateFilters() {
   const categories = [
@@ -373,15 +573,12 @@ function populateFilters() {
   const allCategories = document.createElement("option");
   allCategories.value = "all";
   allCategories.textContent = "All categories";
-
   category.appendChild(allCategories);
 
   categories.forEach(value => {
     const option = document.createElement("option");
-
     option.value = value;
     option.textContent = formatLabel(value);
-
     category.appendChild(option);
   });
 
@@ -390,12 +587,10 @@ function populateFilters() {
   const allSources = document.createElement("option");
   allSources.value = "all";
   allSources.textContent = "All sources";
-
   source.appendChild(allSources);
 
   sources.forEach(value => {
     const option = document.createElement("option");
-
     option.value = value;
     option.textContent =
       value === "unspecified"
@@ -404,11 +599,67 @@ function populateFilters() {
 
     source.appendChild(option);
   });
+
+  const compatibilityValues = [
+    ...new Set(
+      resources.flatMap(getCompatibility)
+    )
+  ].sort();
+
+  const difficultyValues = [
+    ...new Set(
+      resources.flatMap(getDifficulty)
+    )
+  ].sort();
+
+  populateSelect(
+    compatibilityFilter,
+    compatibilityValues,
+    "All compatibility",
+    "No compatibility data yet"
+  );
+
+  populateSelect(
+    difficultyFilter,
+    difficultyValues,
+    "All difficulty levels",
+    "No difficulty data yet"
+  );
+
+  const hasFreeData = resources.some(isExplicitlyFree);
+  const hasOpenData = resources.some(isExplicitlyOpenSource);
+  const hasCombinedData = resources.some(matchesFreeAndOpenSource);
+
+  accessFilter.replaceChildren();
+
+  const accessOptions = [
+    ["all", "All license and pricing"]
+  ];
+
+  if (hasFreeData) {
+    accessOptions.push(["free", "Explicitly marked free"]);
+  }
+
+  if (hasOpenData) {
+    accessOptions.push(["open", "Explicitly marked open source"]);
+  }
+
+  if (hasCombinedData) {
+    accessOptions.push(["free-open", "Free + open source"]);
+  }
+
+  accessOptions.forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    accessFilter.appendChild(option);
+  });
+
+  accessFilter.disabled = accessOptions.length === 1;
 }
 
 /* =========================================
-   CREATE RESOURCE METADATA
-   Only display fields present in the data.
+   RESOURCE METADATA
    ========================================= */
 
 function createMetadata(item) {
@@ -426,18 +677,15 @@ function createMetadata(item) {
     },
     {
       label: "Compatibility",
-      value:
-        item.compatibility ||
-        item.supportedAgents ||
-        item.supportedPlatforms
+      value: getCompatibility(item)
     },
     {
       label: "License",
-      value: item.license
+      value: item.license || item.licenseName
     },
     {
       label: "Difficulty",
-      value: item.difficulty
+      value: getDifficulty(item)
     },
     {
       label: "Resource type",
@@ -518,13 +766,8 @@ function createCard(item) {
   const tags = document.createElement("div");
   tags.className = "resource-tags";
 
-  (
-    Array.isArray(item.tags)
-      ? item.tags
-      : []
-  ).forEach(tag => {
+  (Array.isArray(item.tags) ? item.tags : []).forEach(tag => {
     const label = document.createElement("span");
-
     label.textContent = String(tag);
     tags.appendChild(label);
   });
@@ -542,9 +785,7 @@ function createCard(item) {
     qualityNote
   );
 
-  if (metadata) {
-    card.appendChild(metadata);
-  }
+  if (metadata) card.appendChild(metadata);
 
   if (tags.childElementCount > 0) {
     card.appendChild(tags);
@@ -570,28 +811,35 @@ function createCard(item) {
 }
 
 /* =========================================
-   SEARCH AND FILTER
+   FILTER LOGIC
    ========================================= */
 
 function getFilteredResources() {
   const query = search.value.trim().toLowerCase();
+
   const selectedCategory = category.value;
   const selectedSource = source.value;
+  const selectedCompatibility = compatibilityFilter.value;
+  const selectedDifficulty = difficultyFilter.value;
+  const selectedAccess = accessFilter.value;
 
   return resources.filter(item => {
-    const text = [
+    const searchableValues = [
       getItemName(item),
       item.description,
       item.owner,
       item.category,
       item.type,
       item.license,
+      item.licenseName,
       item.difficulty,
       item.compatibility,
       item.supportedAgents,
       item.supportedPlatforms,
       ...(Array.isArray(item.tags) ? item.tags : [])
-    ]
+    ];
+
+    const searchableText = searchableValues
       .filter(Boolean)
       .map(value =>
         typeof value === "object"
@@ -601,7 +849,8 @@ function getFilteredResources() {
       .join(" ")
       .toLowerCase();
 
-    const matchesSearch = text.includes(query);
+    const matchesSearch =
+      searchableText.includes(query);
 
     const matchesCategory =
       selectedCategory === "all" ||
@@ -611,10 +860,39 @@ function getFilteredResources() {
       selectedSource === "all" ||
       getSource(item) === selectedSource;
 
+    const compatibility = getCompatibility(item);
+
+    const matchesCompatibility =
+      selectedCompatibility === "all" ||
+      compatibility.includes(selectedCompatibility);
+
+    const difficulty = getDifficulty(item);
+
+    const matchesDifficulty =
+      selectedDifficulty === "all" ||
+      difficulty.includes(selectedDifficulty);
+
+    let matchesAccess = true;
+
+    if (selectedAccess === "free") {
+      matchesAccess = isExplicitlyFree(item);
+    }
+
+    if (selectedAccess === "open") {
+      matchesAccess = isExplicitlyOpenSource(item);
+    }
+
+    if (selectedAccess === "free-open") {
+      matchesAccess = matchesFreeAndOpenSource(item);
+    }
+
     return (
       matchesSearch &&
       matchesCategory &&
-      matchesSource
+      matchesSource &&
+      matchesCompatibility &&
+      matchesDifficulty &&
+      matchesAccess
     );
   });
 }
@@ -639,19 +917,50 @@ function sortResources(items) {
   }
 
   if (sort.value === "category") {
-    sorted.sort((a, b) => {
-      const categoryCompare =
-        getCategory(a).localeCompare(getCategory(b));
+    sorted.sort((a, b) =>
+      getCategory(a).localeCompare(getCategory(b)) ||
+      getItemName(a).localeCompare(getItemName(b))
+    );
+  }
 
-      if (categoryCompare !== 0) {
-        return categoryCompare;
-      }
-
-      return getItemName(a).localeCompare(getItemName(b));
-    });
+  if (sort.value === "difficulty") {
+    sorted.sort((a, b) =>
+      getDifficulty(a).join(",").localeCompare(
+        getDifficulty(b).join(",")
+      ) ||
+      getItemName(a).localeCompare(getItemName(b))
+    );
   }
 
   return sorted;
+}
+
+/* =========================================
+   FILTER STATUS
+   ========================================= */
+
+function updateStatus(total, visible) {
+  const active = [];
+
+  if (search.value.trim()) active.push("search");
+  if (category.value !== "all") active.push("category");
+  if (source.value !== "all") active.push("source");
+  if (compatibilityFilter.value !== "all") active.push("compatibility");
+  if (difficultyFilter.value !== "all") active.push("difficulty");
+  if (accessFilter.value !== "all") active.push("license/pricing");
+
+  if (active.length) {
+    status.textContent =
+      `${active.length} active filter(s). ${total} matching resources found.`;
+  } else {
+    status.textContent =
+      `${resources.length} resources available in the library.`;
+  }
+
+  if (total > visible) {
+    status.textContent +=
+      ` Showing ${visible} of ${total}.`;
+  }
 }
 
 /* =========================================
@@ -659,6 +968,8 @@ function sortResources(items) {
    ========================================= */
 
 function renderResources() {
+  if (loadFailed) return;
+
   const filtered = getFilteredResources();
   const sorted = sortResources(filtered);
 
@@ -678,10 +989,12 @@ function renderResources() {
 
   loadMoreButton.hidden =
     visibleResources.length >= sorted.length;
+
+  updateStatus(sorted.length, visibleResources.length);
 }
 
 /* =========================================
-   RESET PAGINATION
+   RESET AND CLEAR
    ========================================= */
 
 function resetAndRender() {
@@ -689,17 +1002,46 @@ function resetAndRender() {
   renderResources();
 }
 
+function clearAllFilters() {
+  search.value = "";
+  category.value = "all";
+  source.value = "all";
+  sort.value = "name-asc";
+  compatibilityFilter.value = "all";
+  difficultyFilter.value = "all";
+  accessFilter.value = "all";
+
+  resetAndRender();
+}
+
 /* =========================================
    EVENTS
    ========================================= */
 
 search.addEventListener("input", resetAndRender);
-
 category.addEventListener("change", resetAndRender);
-
 source.addEventListener("change", resetAndRender);
-
 sort.addEventListener("change", resetAndRender);
+
+compatibilityFilter.addEventListener(
+  "change",
+  resetAndRender
+);
+
+difficultyFilter.addEventListener(
+  "change",
+  resetAndRender
+);
+
+accessFilter.addEventListener(
+  "change",
+  resetAndRender
+);
+
+clearButton.addEventListener(
+  "click",
+  clearAllFilters
+);
 
 loadMoreButton.addEventListener("click", () => {
   currentPage++;
@@ -732,10 +1074,20 @@ async function loadResources() {
   } catch (error) {
     console.error("WelvoxHub Skills Library:", error);
 
-    grid.textContent =
-      "The library could not load. Please refresh the page.";
+    loadFailed = true;
+
+    grid.replaceChildren();
+
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "library-error";
+    errorMessage.textContent =
+      "The library could not load. Please refresh the page or try again later.";
+
+    grid.appendChild(errorMessage);
 
     count.textContent = "LIBRARY UNAVAILABLE";
+    status.textContent = "Resource data could not be loaded.";
+    empty.hidden = true;
     loadMoreButton.hidden = true;
   }
 }
