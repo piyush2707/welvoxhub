@@ -29,7 +29,7 @@
     </button>
 
     <nav class="navigation" id="navigation">
-      <a href="search.html">Global Search ↗</a>
+      <a href="search.html">Directory</a>
       <a href="#explore">Explore</a>
       <a href="#discover">Discover</a>
       <a href="about.html">About</a>
@@ -61,15 +61,32 @@
           A universe of skills, AI tools, opportunities and ideas.
           Everything you need to explore your next possibility.
         </p>
-
-        <a class="round-link" href="#explore"
-           aria-label="Explore WelvoxHub">
-          <span>↓</span>
-        </a>
       </div>
 
-      <a class="nav-cta hero-search" href="search.html">
-        ⌕ Search across WelvoxHub ↗
+      <form class="hero-search" action="search.html" method="get" role="search">
+        <label class="visually-hidden" for="heroSearchInput">
+          Search across WelvoxHub
+        </label>
+
+        <span class="hero-search-icon" aria-hidden="true">⌕</span>
+
+        <input
+          id="heroSearchInput"
+          type="search"
+          name="q"
+          placeholder="Search across WelvoxHub..."
+          autocomplete="off"
+        >
+
+        <button type="submit" aria-label="Search WelvoxHub">
+          Search <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <a class="round-link" href="#explore"
+         aria-label="Scroll down to explore WelvoxHub"
+         title="Scroll to explore">
+        <span>↓</span>
       </a>
 
     </section>
@@ -78,8 +95,8 @@
       <span class="eyebrow">WELCOME TO WELVOXHUB</span>
 
       <h2>
-        Not just another directory.<br>
-        <span>A place to find your next move.</span>
+        Find your next move.<br>
+        <span>Turn your ideas into real projects.</span>
       </h2>
 
       <p>
@@ -160,7 +177,7 @@
           <span class="card-symbol">✳</span>
           <div>
             <h3>Opportunity<br>Radar</h3>
-            <p>Find opportunities worth taking a closer look at.</p>
+            <p>Find curated grants, jobs, and launch opportunities.</p>
           </div>
           <span class="card-arrow">↗</span>
         </a>
@@ -192,7 +209,7 @@
       <span class="eyebrow">THIS IS YOUR STARTING POINT</span>
       <h2>The next big thing<br>could start <span>with you.</span></h2>
       <a href="search.html" class="closing-link">
-        Search the WelvoxHub universe ↗
+        Start searching WelvoxHub ↗
       </a>
     </section>
 
