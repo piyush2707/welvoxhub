@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Discover scholarships, internships, grants, fellowships and competitions with WelvoxHub Opportunity Radar.">
+  <title>Opportunity Radar — WelvoxHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/opportunities.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/opportunities.js" defer></script>
+</head>
+<body>
+  <header class="op-nav">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="skills.html">Skills</a>
+      <a href="ai-tools.html">AI Tools</a>
+    </nav>
+    <a class="nav-cta" href="#opportunities">Discover <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="op-hero">
+      <div class="hero-topline">
+        <span>WELVOXHUB / OPPORTUNITY RADAR</span>
+        <span>YOUR NEXT MOVE STARTS HERE ↘</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">FIND WHAT'S POSSIBLE</p>
+        <h1>Big chances.<br><span>Open doors.</span></h1>
+        <p class="hero-copy">A starting point for the scholarships, internships, grants and opportunities that can change your next chapter.</p>
+        <a class="hero-link" href="#opportunities">Explore opportunities <span>↘</span></a>
+      </div>
+
+      <div class="hero-stamp" aria-hidden="true">
+        <span>DISCOVER</span>
+        <strong>YOUR<br>NEXT<br>MOVE.</strong>
+        <span>WELVOXHUB · 01</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Opportunity categories">
+      <div class="ticker-track">
+        <span>SCHOLARSHIPS ✳</span><span>INTERNSHIPS ✳</span>
+        <span>GRANTS ✳</span><span>COMPETITIONS ✳</span>
+        <span>FELLOWSHIPS ✳</span><span>STARTUP PROGRAMMES ✳</span>
+        <span>SCHOLARSHIPS ✳</span><span>INTERNSHIPS ✳</span>
+        <span>GRANTS ✳</span><span>COMPETITIONS ✳</span>
+        <span>FELLOWSHIPS ✳</span><span>STARTUP PROGRAMMES ✳</span>
+      </div>
+    </div>
+
+    <section class="op-section" id="opportunities">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE DISCOVERY DESK / 01</p>
+          <h2>Find your <span>opening.</span></h2>
+        </div>
+        <p class="section-note">Explore trusted starting points. Always confirm current availability, eligibility and deadlines with the organiser.</p>
+      </div>
+
+      <div class="op-controls">
+        <label class="search-wrap">
+          <span>⌕</span>
+          <input id="opSearch" type="search" placeholder="Search scholarships, internships..." aria-label="Search opportunities">
+        </label>
+        <div class="filter-row" id="opFilters" aria-label="Filter by opportunity type">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="scholarship">Scholarships</button>
+          <button class="filter-btn" data-filter="internship">Internships</button>
+          <button class="filter-btn" data-filter="grant">Grants</button>
+          <button class="filter-btn" data-filter="competition">Competitions</button>
+          <button class="filter-btn" data-filter="startup">Startup</button>
+          <button class="filter-btn" data-filter="fellowship">Fellowships</button>
+        </div>
+      </div>
+
+      <div class="results-line">
+        <span id="resultCount">Loading directory...</span>
+        <span>DIRECTORY SOURCES · NOT LIVE DEADLINE DATA</span>
+      </div>
+
+      <div class="op-grid" id="opGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span>✳</span>
+        <h3>No matching sources.</h3>
+        <p>Try another search or category.</p>
+      </div>
+    </section>
+
+    <section class="trust-section">
+      <p class="eyebrow">A SMARTER WAY TO SEARCH / 02</p>
+      <h2>Discover boldly.<br><span>Verify carefully.</span></h2>
+      <div class="trust-grid">
+        <article>
+          <span>01 / SOURCE</span>
+          <h3>Go to the organiser</h3>
+          <p>Use the original provider's website for application details and official announcements.</p>
+        </article>
+        <article>
+          <span>02 / ELIGIBILITY</span>
+          <h3>Check before applying</h3>
+          <p>Confirm location, age, education, experience and any other eligibility rules.</p>
+        </article>
+        <article>
+          <span>03 / DEADLINE</span>
+          <h3>Confirm the date</h3>
+          <p>Deadlines can change. Check the current application window before making plans.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="submit-section">
+      <div>
+        <p class="eyebrow">KNOW A GREAT OPPORTUNITY?</p>
+        <h2>Help someone<br>find their <span>next step.</span></h2>
+      </div>
+      <a href="https://github.com/piyush2707/welvoxhub/issues/new" target="_blank" rel="noopener noreferrer">Suggest a source <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="op-footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <p>Discover more. Do more. Become more.</p>
+    <a href="index.html">Back to home ↑</a>
+  </footer>
+</body>
+</html>
