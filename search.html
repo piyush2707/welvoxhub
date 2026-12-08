@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Search skills, AI tools, opportunities, projects, learning paths and creative resources across WelvoxHub.">
+  <title>Global Search — WelvoxHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/search.css">
+
+  <script src="assets/js/search.js" defer></script>
+</head>
+
+<body>
+
+  <div class="search-ticker">
+    WELVOXHUB ✳ SEARCH EVERYTHING ✳ DISCOVER WHAT'S NEXT ✳
+  </div>
+
+  <header class="search-header">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a class="active" href="search.html">Search</a>
+      <a href="vault.html">My Vault</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="search-hero">
+
+      <div class="eyebrow">THE WELVOX DISCOVERY ENGINE / 001</div>
+
+      <h1>
+        One search.<br>
+        <span>Infinite possibilities.</span>
+      </h1>
+
+      <p>
+        Skills, AI tools, projects, opportunities and resources.
+        Search the entire WelvoxHub universe from one place.
+      </p>
+
+      <form class="global-search" id="globalSearchForm">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+
+        <input
+          id="globalSearchInput"
+          type="search"
+          placeholder="What do you want to discover?"
+          aria-label="Search all WelvoxHub resources"
+          autocomplete="off"
+        >
+
+        <button type="submit">Search ↗</button>
+      </form>
+
+      <div class="search-hints">
+        <span>TRY:</span>
+        <button type="button" data-query="AI">AI</button>
+        <button type="button" data-query="design">Design</button>
+        <button type="button" data-query="startup">Startup</button>
+        <button type="button" data-query="coding">Coding</button>
+        <button type="button" data-query="creator">Creator</button>
+      </div>
+
+      <div class="search-stats">
+        <div>
+          <strong id="totalCount">—</strong>
+          <span>DISCOVERABLE RESOURCES</span>
+        </div>
+
+        <div>
+          <strong>07</strong>
+          <span>RESOURCE COLLECTIONS</span>
+        </div>
+
+        <div>
+          <strong>GLOBAL</strong>
+          <span>OPEN DISCOVERY</span>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="results-section">
+
+      <div class="results-heading">
+        <div>
+          <span class="eyebrow">EXPLORE THE UNIVERSE</span>
+          <h2>Find your next move<span>.</span></h2>
+        </div>
+
+        <span id="resultCount">Loading resources...</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+
+        <button class="filter active" data-filter="all" aria-pressed="true">
+          All
+        </button>
+
+        <button class="filter" data-filter="Skill" aria-pressed="false">
+          Skills
+        </button>
+
+        <button class="filter" data-filter="AI Tool" aria-pressed="false">
+          AI Tools
+        </button>
+
+        <button class="filter" data-filter="Opportunity" aria-pressed="false">
+          Opportunities
+        </button>
+
+        <button class="filter" data-filter="Startup" aria-pressed="false">
+          Startups
+        </button>
+
+        <button class="filter" data-filter="Creator" aria-pressed="false">
+          Creators
+        </button>
+
+        <button class="filter" data-filter="Project" aria-pressed="false">
+          Projects
+        </button>
+
+        <button class="filter" data-filter="Learning" aria-pressed="false">
+          Learning
+        </button>
+
+      </div>
+
+      <div class="results-toolbar">
+        <span id="activeSearchLabel">Showing all resources</span>
+
+        <button type="button" id="clearSearch">
+          Clear search ×
+        </button>
+      </div>
+
+      <div class="results-grid" id="resultsGrid" aria-live="polite">
+
+        <div class="loading-state">
+          <span class="loader"></span>
+          <p>Discovering resources...</p>
+        </div>
+
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span>⌕</span>
+        <h3>Nothing found. Yet.</h3>
+        <p>
+          Try a different keyword or explore another category.
+          Your next discovery might be one search away.
+        </p>
+        <button type="button" id="resetSearch">
+          Explore everything ↗
+        </button>
+      </div>
+
+      <div class="load-error" id="loadError" hidden>
+        Some resource collections could not be loaded.
+        Check your GitHub Pages deployment and refresh.
+      </div>
+
+    </section>
+
+    <section class="search-bottom">
+      <span class="eyebrow">THE WORLD IS FULL OF POSSIBILITIES</span>
+      <h2>Your next discovery<br>starts <span>here.</span></h2>
+      <a href="explore.html">Explore WelvoxHub ↗</a>
+    </section>
+
+  </main>
+
+  <footer class="search-footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <span>DISCOVER. LEARN. CREATE. BUILD.</span>
+    <span>© <span id="year"></span> WELVOXHUB</span>
+  </footer>
+
+</body>
+</html>
