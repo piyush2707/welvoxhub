@@ -8,6 +8,19 @@ const empty = document.getElementById("emptyState");
 
 let resources = [];
 
+function getDetailUrl(item) {
+  const params = new URLSearchParams();
+  params.set("type", "Skill");
+
+  if (item.id) {
+    params.set("id", String(item.id));
+  } else {
+    params.set("name", item.name);
+  }
+
+  return "resource.html?" + params.toString();
+}
+
 function createCard(item) {
   const card = document.createElement("article");
   card.className = "resource-card";
@@ -17,11 +30,11 @@ function createCard(item) {
 
   const type = document.createElement("span");
   type.className = "resource-type";
-  type.textContent = item.type;
+  type.textContent = item.type || "Skill";
 
   const sourceLabel = document.createElement("span");
   sourceLabel.className = "source-label";
-  sourceLabel.textContent = item.owner;
+  sourceLabel.textContent = item.owner || "Community";
 
   top.append(type, sourceLabel);
 
@@ -29,25 +42,37 @@ function createCard(item) {
   title.textContent = item.name;
 
   const description = document.createElement("p");
-  description.textContent = item.description;
+  description.textContent = item.description || "";
 
   const tags = document.createElement("div");
   tags.className = "resource-tags";
 
-  item.tags.forEach(tag => {
+  (Array.isArray(item.tags) ? item.tags : []).forEach(tag => {
     const label = document.createElement("span");
     label.textContent = tag;
     tags.appendChild(label);
   });
 
-  const link = document.createElement("a");
-  link.className = "resource-link";
-  link.textContent = "Visit original repository ↗";
-  link.href = item.url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  const detailLink = document.createElement("a");
+  detailLink.className = "resource-link";
+  detailLink.href = getDetailUrl(item);
+  detailLink.textContent = "View details ↗";
 
-  card.append(top, title, description, tags, link);
+  const originalLink = document.createElement("a");
+  originalLink.className = "resource-link";
+  originalLink.href = item.url;
+  originalLink.target = "_blank";
+  originalLink.rel = "noopener noreferrer";
+  originalLink.textContent = "Visit original repository ↗";
+
+  card.append(
+    top,
+    title,
+    description,
+    tags,
+    detailLink,
+    originalLink
+  );
 
   return card;
 }
@@ -63,10 +88,11 @@ function renderResources() {
       item.description,
       item.owner,
       item.category,
-      ...item.tags
+      ...(Array.isArray(item.tags) ? item.tags : [])
     ].join(" ").toLowerCase();
 
     const matchesSearch = text.includes(query);
+
     const matchesCategory =
       selectedCategory === "all" ||
       item.category === selectedCategory;
@@ -96,11 +122,21 @@ async function loadResources() {
       throw new Error("Could not load resource data.");
     }
 
-    resources = await response.json();
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid skills data.");
+    }
+
+    resources = data;
     renderResources();
+
   } catch (error) {
+    console.error("WelvoxHub Skills Library:", error);
+
     grid.textContent =
       "The library could not load. Please refresh the page.";
+
     count.textContent = "LIBRARY UNAVAILABLE";
   }
 }
