@@ -1,3 +1,4 @@
+
 const grid = document.getElementById("resourceGrid");
 const search = document.getElementById("searchInput");
 const category = document.getElementById("categoryFilter");
@@ -6,6 +7,28 @@ const count = document.getElementById("resourceCount");
 const empty = document.getElementById("emptyState");
 
 let resources = [];
+let currentPage = 1;
+
+const PAGE_SIZE = 24;
+
+// Create the Load More button automatically.
+const loadMoreButton = document.createElement("button");
+
+loadMoreButton.type = "button";
+loadMoreButton.textContent = "Load more resources ↓";
+
+loadMoreButton.style.display = "none";
+loadMoreButton.style.margin = "35px auto 0";
+loadMoreButton.style.padding = "15px 24px";
+loadMoreButton.style.background = "#171717";
+loadMoreButton.style.color = "#f2f0e9";
+loadMoreButton.style.border = "none";
+loadMoreButton.style.font = "inherit";
+loadMoreButton.style.fontSize = "12px";
+loadMoreButton.style.fontWeight = "700";
+loadMoreButton.style.cursor = "pointer";
+
+grid.insertAdjacentElement("afterend", loadMoreButton);
 
 function getItemName(item) {
   return item.name || item.title || "Untitled resource";
@@ -27,6 +50,7 @@ function formatLabel(value) {
 
 function getDetailUrl(item) {
   const params = new URLSearchParams();
+
   params.set("type", "Skill");
 
   if (item.id) {
@@ -56,8 +80,10 @@ function populateFilters() {
 
   categories.forEach(value => {
     const option = document.createElement("option");
+
     option.value = value;
     option.textContent = formatLabel(value);
+
     category.appendChild(option);
   });
 
@@ -70,6 +96,7 @@ function populateFilters() {
 
   sources.forEach(value => {
     const option = document.createElement("option");
+
     option.value = value;
     option.textContent =
       value === "unspecified"
@@ -108,6 +135,7 @@ function createCard(item) {
 
   (Array.isArray(item.tags) ? item.tags : []).forEach(tag => {
     const label = document.createElement("span");
+
     label.textContent = tag;
     tags.appendChild(label);
   });
@@ -127,6 +155,7 @@ function createCard(item) {
 
   if (item.url) {
     const originalLink = document.createElement("a");
+
     originalLink.className = "resource-link";
     originalLink.href = item.url;
     originalLink.target = "_blank";
@@ -139,12 +168,12 @@ function createCard(item) {
   return card;
 }
 
-function renderResources() {
+function getFilteredResources() {
   const query = search.value.trim().toLowerCase();
   const selectedCategory = category.value;
   const selectedSource = source.value;
 
-  const filtered = resources.filter(item => {
+  return resources.filter(item => {
     const text = [
       getItemName(item),
       item.description,
@@ -173,16 +202,43 @@ function renderResources() {
       matchesSource
     );
   });
+}
+
+function renderResources() {
+  const filtered = getFilteredResources();
+
+  const visibleCount = currentPage * PAGE_SIZE;
+  const visibleResources = filtered.slice(0, visibleCount);
 
   grid.replaceChildren();
 
-  filtered.forEach(item => {
+  visibleResources.forEach(item => {
     grid.appendChild(createCard(item));
   });
 
-  count.textContent = `${filtered.length} RESOURCES`;
+  count.textContent =
+    `SHOWING ${visibleResources.length} OF ${filtered.length} RESOURCES`;
+
   empty.hidden = filtered.length !== 0;
+
+  const hasMore = visibleResources.length < filtered.length;
+
+  loadMoreButton.style.display = hasMore ? "block" : "none";
 }
+
+function resetAndRender() {
+  currentPage = 1;
+  renderResources();
+}
+
+loadMoreButton.addEventListener("click", () => {
+  currentPage++;
+  renderResources();
+});
+
+search.addEventListener("input", resetAndRender);
+category.addEventListener("change", resetAndRender);
+source.addEventListener("change", resetAndRender);
 
 async function loadResources() {
   try {
@@ -210,12 +266,9 @@ async function loadResources() {
       "The library could not load. Please refresh the page.";
 
     count.textContent = "LIBRARY UNAVAILABLE";
+    loadMoreButton.style.display = "none";
   }
 }
-
-search.addEventListener("input", renderResources);
-category.addEventListener("change", renderResources);
-source.addEventListener("change", renderResources);
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
