@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Explore useful resources, tools and learning opportunities on WelvoxHub.">
+  <title>Resource Details — WelvoxHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/resource.css">
+
+  <script src="assets/js/resource.js" defer></script>
+  <script src="assets/js/vault-save.js" defer></script>
+</head>
+
+<body>
+
+  <div class="resource-ticker">
+    WELVOXHUB ✳ DISCOVER DEEPER ✳ TURN CURIOSITY INTO POSSIBILITY ✳
+  </div>
+
+  <header class="resource-header">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="search.html">Search</a>
+      <a href="vault.html">My Vault</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="resource-hero">
+      <a class="back-link" href="search.html">← Back to discovery</a>
+
+      <div class="resource-eyebrow" id="resourceType">
+        RESOURCE / DETAILS
+      </div>
+
+      <h1 id="resourceTitle">Discover something useful<span>.</span></h1>
+
+      <p id="resourceDescription">
+        Explore the details of this resource.
+      </p>
+
+      <div class="resource-meta" id="resourceMeta"></div>
+    </section>
+
+    <section class="resource-content">
+
+      <div class="resource-main">
+
+        <section class="detail-section">
+          <span class="section-label">01 / OVERVIEW</span>
+          <h2>About this resource<span>.</span></h2>
+          <p id="resourceOverview">
+            Resource information will appear here.
+          </p>
+        </section>
+
+        <section class="detail-section" id="tagsSection" hidden>
+          <span class="section-label">02 / DISCOVER MORE</span>
+          <h2>Topics & tags<span>.</span></h2>
+          <div class="tag-list" id="resourceTags"></div>
+        </section>
+
+        <section class="detail-section" id="toolsSection" hidden>
+          <span class="section-label">03 / WHAT YOU NEED</span>
+          <h2>Tools & skills<span>.</span></h2>
+
+          <h3>Tools</h3>
+          <div class="tag-list" id="resourceTools"></div>
+
+          <h3>Skills</h3>
+          <div class="tag-list" id="resourceSkills"></div>
+        </section>
+
+        <section class="detail-section" id="stepsSection" hidden>
+          <span class="section-label">04 / YOUR NEXT STEPS</span>
+          <h2>Explore the process<span>.</span></h2>
+          <div class="step-list" id="resourceSteps"></div>
+        </section>
+
+        <section class="detail-section" id="outcomeSection" hidden>
+          <span class="section-label">05 / THE RESULT</span>
+          <h2>What you'll create<span>.</span></h2>
+          <p id="resourceOutcome"></p>
+        </section>
+
+      </div>
+
+      <aside class="resource-sidebar">
+
+        <div class="source-card resource-card">
+          <span class="section-label">RESOURCE INFORMATION</span>
+
+          <h2 id="sourceTitle">Original source</h2>
+
+          <p id="sourceDescription">
+            Visit the original resource to learn more.
+          </p>
+
+          <a
+            id="sourceLink"
+            href="https://example.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit original source ↗
+          </a>
+
+          <div class="source-divider"></div>
+
+          <div class="source-detail">
+            <span>Category</span>
+            <strong id="sourceCategory">—</strong>
+          </div>
+
+          <div class="source-detail">
+            <span>Provider / Creator</span>
+            <strong id="sourceOwner">—</strong>
+          </div>
+
+          <div class="source-detail">
+            <span>Difficulty</span>
+            <strong id="sourceLevel">—</strong>
+          </div>
+
+          <div class="source-detail">
+            <span>Duration</span>
+            <strong id="sourceDuration">—</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-note">
+          <span>✳</span>
+          <p>
+            WelvoxHub helps you discover resources.
+            Always check the original provider for current
+            information, terms and availability.
+          </p>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <section class="resource-not-found" id="notFound" hidden>
+      <span>404 / RESOURCE NOT FOUND</span>
+      <h2>This discovery isn't here<span>.</span></h2>
+      <p>
+        The resource may have moved or the link may be incorrect.
+        Return to discovery and explore something else.
+      </p>
+      <a href="search.html">Back to Global Search ↗</a>
+    </section>
+
+    <section class="resource-bottom">
+      <span class="section-label">KEEP EXPLORING</span>
+      <h2>One discovery<br>leads to <span>another.</span></h2>
+      <a href="search.html">Discover more resources ↗</a>
+    </section>
+
+  </main>
+
+  <footer class="resource-footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <span>DISCOVER. LEARN. CREATE. BUILD.</span>
+    <span>© <span id="year"></span> WELVOXHUB</span>
+  </footer>
+
+</body>
+</html>
