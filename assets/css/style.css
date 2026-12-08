@@ -4,7 +4,7 @@
 :root {
   --paper: #f2f0e9;
   --ink: #171717;
-  --muted: #77766f;
+  --muted: #6f6e67;
   --lime: #d7ff64;
   --red: #ed5b45;
   --line: rgba(23,23,23,.18);
@@ -160,8 +160,6 @@ a {
   white-space: nowrap;
 }
 
-/* LARGER WELVOX LOGO */
-
 .discover-mark {
   display: inline-block;
   width: .62em;
@@ -192,6 +190,79 @@ a {
   color: #55534d;
 }
 
+/* HERO SEARCH FORM */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-search {
+  width: min(100%, 650px);
+  min-height: 64px;
+  align-self: center;
+  margin-top: 28px;
+  padding: 7px 8px 7px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--ink);
+  border-radius: 50px;
+  background: transparent;
+}
+
+.hero-search-icon {
+  font-size: 27px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 14px var(--body);
+}
+
+.hero-search input::placeholder {
+  color: #66645d;
+  opacity: 1;
+}
+
+.hero-search button {
+  border: 0;
+  border-radius: 40px;
+  padding: 14px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 13px var(--body);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.hero-search button:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.hero-search button:focus-visible,
+.hero-search input:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* SCROLL INDICATOR */
+
 .round-link {
   width: 65px;
   height: 65px;
@@ -199,6 +270,8 @@ a {
   border-radius: 50%;
   display: grid;
   place-items: center;
+  align-self: center;
+  margin-top: 24px;
   font-size: 25px;
   transition: background .3s, color .3s, transform .3s;
 }
@@ -206,16 +279,7 @@ a {
 .round-link:hover {
   background: var(--ink);
   color: var(--paper);
-  transform: rotate(45deg);
-}
-
-/* HERO SEARCH */
-
-.hero-search {
-  display: inline-block;
-  align-self: stretch;
-  margin-top: 28px;
-  text-align: left;
+  transform: translateY(4px);
 }
 
 /* INTRODUCTION */
@@ -340,6 +404,13 @@ a {
   font-size: 12px;
   line-height: 1.7;
   opacity: .72;
+}
+
+/* STUDENT HUB CONTRAST FIX */
+
+.card-red p {
+  color: #171717;
+  opacity: 1;
 }
 
 .card-arrow {
@@ -477,8 +548,6 @@ a {
     letter-spacing: -.095em;
   }
 
-  /* MOBILE LOGO SIZE */
-
   .discover-mark {
     width: .52em;
     height: .52em;
@@ -491,16 +560,28 @@ a {
     font-size: 13px;
   }
 
+  .hero-search {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 28px;
+    padding-left: 16px;
+    gap: 9px;
+  }
+
+  .hero-search input {
+    font-size: 12px;
+  }
+
+  .hero-search button {
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+
   .round-link {
     width: 50px;
     height: 50px;
     flex-shrink: 0;
-  }
-
-  .hero-search {
-    width: 100%;
-    margin-top: 28px;
-    text-align: left;
+    margin-top: 20px;
   }
 
   .intro-section,
