@@ -11,22 +11,53 @@ let currentPage = 1;
 
 const PAGE_SIZE = 24;
 
-// Create the Load More button automatically.
+// Quality indicator styles
+const qualityStyles = document.createElement("style");
+
+qualityStyles.textContent = `
+.resource-quality {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 13px;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  border: 1px solid currentColor;
+}
+
+.resource-quality.review {
+  color: #9a6421;
+  background: #f7eddc;
+}
+
+.resource-quality.unreviewed {
+  color: #77766f;
+  background: #e8e6de;
+}
+`;
+
+document.head.appendChild(qualityStyles);
+
+// Load More button
 const loadMoreButton = document.createElement("button");
 
 loadMoreButton.type = "button";
 loadMoreButton.textContent = "Load more resources ↓";
 
-loadMoreButton.style.display = "none";
-loadMoreButton.style.margin = "35px auto 0";
-loadMoreButton.style.padding = "15px 24px";
-loadMoreButton.style.background = "#171717";
-loadMoreButton.style.color = "#f2f0e9";
-loadMoreButton.style.border = "none";
-loadMoreButton.style.font = "inherit";
-loadMoreButton.style.fontSize = "12px";
-loadMoreButton.style.fontWeight = "700";
-loadMoreButton.style.cursor = "pointer";
+Object.assign(loadMoreButton.style, {
+  display: "none",
+  margin: "35px auto 0",
+  padding: "15px 24px",
+  background: "#171717",
+  color: "#f2f0e9",
+  border: "none",
+  font: "inherit",
+  fontSize: "12px",
+  fontWeight: "700",
+  cursor: "pointer"
+});
 
 grid.insertAdjacentElement("afterend", loadMoreButton);
 
@@ -46,6 +77,40 @@ function formatLabel(value) {
   return String(value)
     .replace(/[-_]/g, " ")
     .replace(/\b\w/g, letter => letter.toUpperCase());
+}
+
+function getQuality(item) {
+  const status = String(item.verificationStatus || "").toLowerCase();
+
+  if (status.includes("compatibility not independently verified")) {
+    return {
+      label: "NEEDS REVIEW",
+      className: "review",
+      explanation: item.verificationStatus
+    };
+  }
+
+  if (!status) {
+    return {
+      label: "NOT REVIEWED",
+      className: "unreviewed",
+      explanation: "No verification status recorded."
+    };
+  }
+
+  if (status.includes("independently verified")) {
+    return {
+      label: "VERIFIED",
+      className: "verified",
+      explanation: item.verificationStatus
+    };
+  }
+
+  return {
+    label: "NEEDS REVIEW",
+    className: "review",
+    explanation: item.verificationStatus
+  };
 }
 
 function getDetailUrl(item) {
@@ -130,6 +195,15 @@ function createCard(item) {
   const description = document.createElement("p");
   description.textContent = item.description || "";
 
+  const quality = getQuality(item);
+
+  const qualityBadge = document.createElement("span");
+  qualityBadge.className =
+    "resource-quality " + quality.className;
+
+  qualityBadge.textContent = quality.label;
+  qualityBadge.title = quality.explanation;
+
   const tags = document.createElement("div");
   tags.className = "resource-tags";
 
@@ -149,6 +223,7 @@ function createCard(item) {
     top,
     title,
     description,
+    qualityBadge,
     tags,
     detailLink
   );
@@ -221,9 +296,10 @@ function renderResources() {
 
   empty.hidden = filtered.length !== 0;
 
-  const hasMore = visibleResources.length < filtered.length;
-
-  loadMoreButton.style.display = hasMore ? "block" : "none";
+  loadMoreButton.style.display =
+    visibleResources.length < filtered.length
+      ? "block"
+      : "none";
 }
 
 function resetAndRender() {
