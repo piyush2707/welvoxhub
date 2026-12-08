@@ -198,10 +198,14 @@ a {
   transform: rotate(12deg);
 }
 
+
 .intro-section {
+  margin-top: 32px;
   padding: 125px 10%;
   background: var(--ink);
   color: var(--paper);
+}
+
 }
 
 .intro-section h2 {
