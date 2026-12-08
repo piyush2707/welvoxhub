@@ -1,0 +1,75 @@
+
+[
+  {
+    "name": "Y Combinator Startup Library",
+    "category": "ideas",
+    "description": "Guides, essays and practical advice for people starting and building companies.",
+    "url": "https://www.ycombinator.com/library"
+  },
+  {
+    "name": "Strategyzer",
+    "category": "ideas",
+    "description": "Explore business model and value proposition tools for developing and testing ideas.",
+    "url": "https://www.strategyzer.com/"
+  },
+  {
+    "name": "Business Model Canvas",
+    "category": "planning",
+    "description": "Learn a structured way to map customers, value propositions, costs and revenue.",
+    "url": "https://www.strategyzer.com/library/the-business-model-canvas"
+  },
+  {
+    "name": "Notion",
+    "category": "planning",
+    "description": "Organize business plans, tasks, team notes and startup documentation.",
+    "url": "https://www.notion.com/"
+  },
+  {
+    "name": "Google Trends",
+    "category": "research",
+    "description": "Explore search interest over time and compare topics across regions.",
+    "url": "https://trends.google.com/"
+  },
+  {
+    "name": "Exploding Topics",
+    "category": "research",
+    "description": "Discover emerging topics and trends that may help inform market research.",
+    "url": "https://explodingtopics.com/"
+  },
+  {
+    "name": "Product Hunt",
+    "category": "building",
+    "description": "Discover newly launched products and explore how makers present their work.",
+    "url": "https://www.producthunt.com/"
+  },
+  {
+    "name": "Bubble",
+    "category": "building",
+    "description": "Explore a visual no-code platform for building web applications.",
+    "url": "https://bubble.io/"
+  },
+  {
+    "name": "Webflow",
+    "category": "building",
+    "description": "Design and publish websites using a visual website development platform.",
+    "url": "https://webflow.com/"
+  },
+  {
+    "name": "HubSpot Academy",
+    "category": "growth",
+    "description": "Learn about marketing, sales, customer service and business growth.",
+    "url": "https://academy.hubspot.com/"
+  },
+  {
+    "name": "Mailchimp",
+    "category": "growth",
+    "description": "Explore email marketing and customer communication tools for businesses.",
+    "url": "https://mailchimp.com/"
+  },
+  {
+    "name": "OpenVC",
+    "category": "funding",
+    "description": "Explore a platform for discovering venture capital investors and fundraising resources.",
+    "url": "https://www.openvc.app/"
+  }
+]
