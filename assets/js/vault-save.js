@@ -1,5 +1,7 @@
 
 (() => {
+  "use strict";
+
   const KEY = "welvoxhub_my_vault_v1";
 
   const pageTypes = {
@@ -7,29 +9,49 @@
     "ai-tools.html": "AI Tool",
     "projects.html": "Project",
     "opportunities.html": "Opportunity",
-    "startups.html": "Other",
-    "creators.html": "Other",
+    "startups.html": "Startup",
+    "creators.html": "Creator",
     "learning.html": "Learning"
   };
 
-  const type = pageTypes[location.pathname.split("/").pop()] || "Other";
+  const pageName = location.pathname.split("/").pop();
+  const params = new URLSearchParams(location.search);
+
+  const type = pageName === "resource.html"
+    ? (params.get("type") || "Other")
+    : (pageTypes[pageName] || "Other");
 
   const style = document.createElement("style");
+
   style.textContent = `
     .wh-save-button {
-      display:inline-block;
-      margin-top:12px;
-      padding:10px 14px;
-      border:1px solid #171717;
-      background:transparent;
-      color:#171717;
-      font:700 11px sans-serif;
-      cursor:pointer;
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 1px solid #171717;
+      background: transparent;
+      color: #171717;
+      font: 700 11px sans-serif;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
     }
+
+    .wh-save-button:hover {
+      background: #d7ff64;
+      transform: translateY(-2px);
+    }
+
     .wh-save-button.is-saved {
-      background:#d7ff64;
+      background: #d7ff64;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wh-save-button {
+        transition: none;
+      }
     }
   `;
+
   document.head.appendChild(style);
 
   function getItems() {
@@ -44,7 +66,10 @@
   function scan(root) {
     const cards = [];
 
-    if (root.matches?.("article")) cards.push(root);
+    if (root.matches?.("article")) {
+      cards.push(root);
+    }
+
     if (root.querySelectorAll) {
       cards.push(...root.querySelectorAll("article"));
     }
@@ -53,9 +78,10 @@
       if (card.dataset.vaultReady) return;
 
       const heading = card.querySelector("h3,h2");
-      const link = [...card.querySelectorAll("a[href]")].find(a => {
+
+      const link = [...card.querySelectorAll("a[href]")].find(anchor => {
         try {
-          return /^https?:$/.test(new URL(a.href).protocol);
+          return /^https?:$/.test(new URL(anchor.href).protocol);
         } catch {
           return false;
         }
@@ -71,14 +97,17 @@
       card.dataset.vaultReady = "yes";
 
       const button = document.createElement("button");
+
       button.type = "button";
       button.className = "wh-save-button";
 
       function refresh() {
         const saved = getItems().some(item => item.url === url);
+
         button.textContent = saved
           ? "♥ Saved to My Vault"
           : "♡ Save to My Vault";
+
         button.classList.toggle("is-saved", saved);
         button.setAttribute("aria-pressed", String(saved));
       }
@@ -91,7 +120,8 @@
           items.splice(index, 1);
         } else {
           items.unshift({
-            id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+            id: Date.now().toString(36) +
+              Math.random().toString(36).slice(2),
             title: title.slice(0, 100),
             url,
             type,
@@ -111,6 +141,7 @@
       });
 
       heading.insertAdjacentElement("afterend", button);
+
       refresh();
     });
   }
@@ -120,7 +151,9 @@
   new MutationObserver(records => {
     records.forEach(record => {
       record.addedNodes.forEach(node => {
-        if (node instanceof Element) scan(node);
+        if (node instanceof Element) {
+          scan(node);
+        }
       });
     });
   }).observe(document.body, {
