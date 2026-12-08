@@ -1,0 +1,93 @@
+
+[
+  {
+    "name": "Canva",
+    "category": "design",
+    "description": "Create presentations, graphics, social posts and visual content using design templates.",
+    "url": "https://www.canva.com/"
+  },
+  {
+    "name": "Figma",
+    "category": "design",
+    "description": "Design interfaces, prototypes and collaborative visual projects.",
+    "url": "https://www.figma.com/"
+  },
+  {
+    "name": "Photopea",
+    "category": "design",
+    "description": "Edit images in a browser with a graphics editor that supports PSD files.",
+    "url": "https://www.photopea.com/"
+  },
+  {
+    "name": "DaVinci Resolve",
+    "category": "video",
+    "description": "Explore professional video editing, colour correction, visual effects and audio post-production.",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+    "name": "CapCut",
+    "category": "video",
+    "description": "Create and edit videos with tools for short-form and social content.",
+    "url": "https://www.capcut.com/"
+  },
+  {
+    "name": "Blender",
+    "category": "video",
+    "description": "Create 3D models, animations, visual effects and rendered scenes.",
+    "url": "https://www.blender.org/"
+  },
+  {
+    "name": "Grammarly",
+    "category": "writing",
+    "description": "Get writing suggestions for clarity, grammar and tone.",
+    "url": "https://www.grammarly.com/"
+  },
+  {
+    "name": "Substack",
+    "category": "writing",
+    "description": "Publish newsletters and build a reader community.",
+    "url": "https://substack.com/"
+  },
+  {
+    "name": "Audacity",
+    "category": "audio",
+    "description": "Record and edit audio using a free, open-source audio editor.",
+    "url": "https://www.audacityteam.org/"
+  },
+  {
+    "name": "BandLab",
+    "category": "audio",
+    "description": "Create music, record audio and collaborate in an online music studio.",
+    "url": "https://www.bandlab.com/"
+  },
+  {
+    "name": "Buffer",
+    "category": "social",
+    "description": "Plan, schedule and manage social media publishing.",
+    "url": "https://buffer.com/"
+  },
+  {
+    "name": "YouTube Studio",
+    "category": "social",
+    "description": "Manage a YouTube channel, review analytics and publish videos.",
+    "url": "https://studio.youtube.com/"
+  },
+  {
+    "name": "Google Fonts",
+    "category": "assets",
+    "description": "Browse open-source font families for websites and creative projects.",
+    "url": "https://fonts.google.com/"
+  },
+  {
+    "name": "Unsplash",
+    "category": "assets",
+    "description": "Discover photography for creative projects. Review each image's license and usage terms.",
+    "url": "https://unsplash.com/"
+  },
+  {
+    "name": "Mixkit",
+    "category": "assets",
+    "description": "Find video templates, stock video, music and sound effects. Check the applicable license for each asset.",
+    "url": "https://mixkit.co/"
+  }
+]
