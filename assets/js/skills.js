@@ -1,4 +1,9 @@
 
+/* =========================================
+   WELVOXHUB — SKILLS LIBRARY
+   Complete library experience
+   ========================================= */
+
 const grid = document.getElementById("resourceGrid");
 const search = document.getElementById("searchInput");
 const category = document.getElementById("categoryFilter");
@@ -11,55 +16,147 @@ let currentPage = 1;
 
 const PAGE_SIZE = 24;
 
-// Quality indicator styles
-const qualityStyles = document.createElement("style");
+/* =========================================
+   STYLES
+   ========================================= */
 
-qualityStyles.textContent = `
-.resource-quality {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  margin-top: 13px;
-  padding: 6px 9px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  border: 1px solid currentColor;
-}
+const libraryStyles = document.createElement("style");
 
-.resource-quality.review {
-  color: #9a6421;
-  background: #f7eddc;
-}
+libraryStyles.textContent = `
+  .library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 25px;
+  }
 
-.resource-quality.unreviewed {
-  color: #77766f;
-  background: #e8e6de;
-}
+  .library-controls select {
+    min-height: 42px;
+    border: 1px solid rgba(23,23,23,.18);
+    background: #f2f0e9;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 11px;
+    color: #171717;
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  .resource-quality {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 13px;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    border: 1px solid currentColor;
+  }
+
+  .resource-quality.review {
+    color: #8b5b1e;
+    background: #f7eddc;
+  }
+
+  .resource-quality.unreviewed {
+    color: #77766f;
+    background: #e8e6de;
+  }
+
+  .resource-quality.verified {
+    color: #376b3d;
+    background: #e5f0e3;
+  }
+
+  .load-more-button {
+    display: block;
+    margin: 35px auto 0;
+    padding: 15px 24px;
+    background: #171717;
+    color: #f2f0e9;
+    border: 1px solid #171717;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .load-more-button:hover {
+    background: transparent;
+    color: #171717;
+  }
+
+  .load-more-button:focus-visible,
+  .library-controls select:focus-visible {
+    outline: 2px solid #52732c;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 650px) {
+    .library-controls {
+      flex-direction: column;
+    }
+
+    .library-controls select {
+      width: 100%;
+    }
+  }
 `;
 
-document.head.appendChild(qualityStyles);
+document.head.appendChild(libraryStyles);
 
-// Load More button
+/* =========================================
+   CREATE SORT CONTROL
+   ========================================= */
+
+const controls = document.createElement("div");
+controls.className = "library-controls";
+
+const sort = document.createElement("select");
+sort.id = "sortFilter";
+sort.setAttribute("aria-label", "Sort resources");
+
+const sortOptions = [
+  ["name-asc", "Name: A to Z"],
+  ["name-desc", "Name: Z to A"],
+  ["category", "Category"]
+];
+
+sortOptions.forEach(([value, label]) => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  sort.appendChild(option);
+});
+
+controls.appendChild(sort);
+
+const filterRow = document.querySelector(".filter-row");
+
+if (filterRow) {
+  filterRow.insertAdjacentElement("afterend", controls);
+} else {
+  grid.insertAdjacentElement("beforebegin", controls);
+}
+
+/* =========================================
+   CREATE LOAD MORE BUTTON
+   ========================================= */
+
 const loadMoreButton = document.createElement("button");
 
 loadMoreButton.type = "button";
+loadMoreButton.className = "load-more-button";
 loadMoreButton.textContent = "Load more resources ↓";
-
-Object.assign(loadMoreButton.style, {
-  display: "none",
-  margin: "35px auto 0",
-  padding: "15px 24px",
-  background: "#171717",
-  color: "#f2f0e9",
-  border: "none",
-  font: "inherit",
-  fontSize: "12px",
-  fontWeight: "700",
-  cursor: "pointer"
-});
+loadMoreButton.hidden = true;
 
 grid.insertAdjacentElement("afterend", loadMoreButton);
+
+/* =========================================
+   RESOURCE HELPERS
+   ========================================= */
 
 function getItemName(item) {
   return item.name || item.title || "Untitled resource";
@@ -79,16 +176,14 @@ function formatLabel(value) {
     .replace(/\b\w/g, letter => letter.toUpperCase());
 }
 
-function getQuality(item) {
-  const status = String(item.verificationStatus || "").toLowerCase();
+/* =========================================
+   QUALITY INDICATORS
+   ========================================= */
 
-  if (status.includes("compatibility not independently verified")) {
-    return {
-      label: "NEEDS REVIEW",
-      className: "review",
-      explanation: item.verificationStatus
-    };
-  }
+function getQuality(item) {
+  const status = String(
+    item.verificationStatus || ""
+  ).toLowerCase();
 
   if (!status) {
     return {
@@ -98,7 +193,10 @@ function getQuality(item) {
     };
   }
 
-  if (status.includes("independently verified")) {
+  if (
+    status.includes("independently verified") &&
+    !status.includes("not independently verified")
+  ) {
     return {
       label: "VERIFIED",
       className: "verified",
@@ -112,6 +210,10 @@ function getQuality(item) {
     explanation: item.verificationStatus
   };
 }
+
+/* =========================================
+   RESOURCE DETAIL URL
+   ========================================= */
 
 function getDetailUrl(item) {
   const params = new URLSearchParams();
@@ -127,6 +229,10 @@ function getDetailUrl(item) {
   return "resource.html?" + params.toString();
 }
 
+/* =========================================
+   DYNAMIC FILTERS
+   ========================================= */
+
 function populateFilters() {
   const categories = [
     ...new Set(resources.map(getCategory))
@@ -141,6 +247,7 @@ function populateFilters() {
   const allCategories = document.createElement("option");
   allCategories.value = "all";
   allCategories.textContent = "All categories";
+
   category.appendChild(allCategories);
 
   categories.forEach(value => {
@@ -157,6 +264,7 @@ function populateFilters() {
   const allSources = document.createElement("option");
   allSources.value = "all";
   allSources.textContent = "All sources";
+
   source.appendChild(allSources);
 
   sources.forEach(value => {
@@ -171,6 +279,10 @@ function populateFilters() {
     source.appendChild(option);
   });
 }
+
+/* =========================================
+   RESOURCE CARD
+   ========================================= */
 
 function createCard(item) {
   const card = document.createElement("article");
@@ -235,13 +347,18 @@ function createCard(item) {
     originalLink.href = item.url;
     originalLink.target = "_blank";
     originalLink.rel = "noopener noreferrer";
-    originalLink.textContent = "Visit original repository ↗";
+    originalLink.textContent =
+      "Visit original repository ↗";
 
     card.appendChild(originalLink);
   }
 
   return card;
 }
+
+/* =========================================
+   SEARCH AND FILTER
+   ========================================= */
 
 function getFilteredResources() {
   const query = search.value.trim().toLowerCase();
@@ -279,11 +396,51 @@ function getFilteredResources() {
   });
 }
 
+/* =========================================
+   SORTING
+   ========================================= */
+
+function sortResources(items) {
+  const sorted = [...items];
+
+  if (sort.value === "name-asc") {
+    sorted.sort((a, b) =>
+      getItemName(a).localeCompare(getItemName(b))
+    );
+  }
+
+  if (sort.value === "name-desc") {
+    sorted.sort((a, b) =>
+      getItemName(b).localeCompare(getItemName(a))
+    );
+  }
+
+  if (sort.value === "category") {
+    sorted.sort((a, b) => {
+      const categoryCompare =
+        getCategory(a).localeCompare(getCategory(b));
+
+      if (categoryCompare !== 0) {
+        return categoryCompare;
+      }
+
+      return getItemName(a).localeCompare(getItemName(b));
+    });
+  }
+
+  return sorted;
+}
+
+/* =========================================
+   RENDER LIBRARY
+   ========================================= */
+
 function renderResources() {
   const filtered = getFilteredResources();
+  const sorted = sortResources(filtered);
 
   const visibleCount = currentPage * PAGE_SIZE;
-  const visibleResources = filtered.slice(0, visibleCount);
+  const visibleResources = sorted.slice(0, visibleCount);
 
   grid.replaceChildren();
 
@@ -292,29 +449,43 @@ function renderResources() {
   });
 
   count.textContent =
-    `SHOWING ${visibleResources.length} OF ${filtered.length} RESOURCES`;
+    `SHOWING ${visibleResources.length} OF ${sorted.length} RESOURCES`;
 
-  empty.hidden = filtered.length !== 0;
+  empty.hidden = sorted.length !== 0;
 
-  loadMoreButton.style.display =
-    visibleResources.length < filtered.length
-      ? "block"
-      : "none";
+  loadMoreButton.hidden =
+    visibleResources.length >= sorted.length;
 }
+
+/* =========================================
+   RESET PAGINATION
+   ========================================= */
 
 function resetAndRender() {
   currentPage = 1;
   renderResources();
 }
 
+/* =========================================
+   EVENTS
+   ========================================= */
+
+search.addEventListener("input", resetAndRender);
+
+category.addEventListener("change", resetAndRender);
+
+source.addEventListener("change", resetAndRender);
+
+sort.addEventListener("change", resetAndRender);
+
 loadMoreButton.addEventListener("click", () => {
   currentPage++;
   renderResources();
 });
 
-search.addEventListener("input", resetAndRender);
-category.addEventListener("change", resetAndRender);
-source.addEventListener("change", resetAndRender);
+/* =========================================
+   LOAD DATA
+   ========================================= */
 
 async function loadResources() {
   try {
@@ -342,11 +513,22 @@ async function loadResources() {
       "The library could not load. Please refresh the page.";
 
     count.textContent = "LIBRARY UNAVAILABLE";
-    loadMoreButton.style.display = "none";
+    loadMoreButton.hidden = true;
   }
 }
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+/* =========================================
+   FOOTER YEAR
+   ========================================= */
+
+const year = document.getElementById("year");
+
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+/* =========================================
+   START
+   ========================================= */
 
 loadResources();
