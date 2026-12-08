@@ -1,7 +1,7 @@
 
 /* =========================================
    WELVOXHUB — SKILLS LIBRARY
-   Complete library experience
+   Enhanced Resource Cards
    ========================================= */
 
 const grid = document.getElementById("resourceGrid");
@@ -42,6 +42,23 @@ libraryStyles.textContent = `
     max-width: 100%;
   }
 
+  .resource-card {
+    min-width: 0;
+  }
+
+  .resource-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .resource-type,
+  .source-label {
+    overflow-wrap: anywhere;
+  }
+
   .resource-quality {
     display: inline-flex;
     align-items: center;
@@ -69,6 +86,57 @@ libraryStyles.textContent = `
     background: #e5f0e3;
   }
 
+  .resource-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 17px 0;
+    padding: 13px 0;
+    border-top: 1px solid rgba(23,23,23,.12);
+    border-bottom: 1px solid rgba(23,23,23,.12);
+  }
+
+  .resource-meta-item {
+    min-width: 0;
+  }
+
+  .resource-meta-label {
+    display: block;
+    margin-bottom: 4px;
+    color: #77766f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+  }
+
+  .resource-meta-value {
+    display: block;
+    color: #171717;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .resource-quality-note {
+    display: block;
+    margin-top: 7px;
+    color: #77766f;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .resource-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 13px 0;
+  }
+
+  .resource-tags span {
+    overflow-wrap: anywhere;
+  }
+
   .load-more-button {
     display: block;
     margin: 35px auto 0;
@@ -94,6 +162,12 @@ libraryStyles.textContent = `
     outline-offset: 3px;
   }
 
+  .resource-link {
+    display: inline-block;
+    margin-right: 12px;
+    margin-top: 10px;
+  }
+
   @media (max-width: 650px) {
     .library-controls {
       flex-direction: column;
@@ -101,6 +175,16 @@ libraryStyles.textContent = `
 
     .library-controls select {
       width: 100%;
+    }
+
+    .resource-meta {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .resource-meta {
+      grid-template-columns: 1fr;
     }
   }
 `;
@@ -137,7 +221,7 @@ const filterRow = document.querySelector(".filter-row");
 
 if (filterRow) {
   filterRow.insertAdjacentElement("afterend", controls);
-} else {
+} else if (grid) {
   grid.insertAdjacentElement("beforebegin", controls);
 }
 
@@ -152,7 +236,9 @@ loadMoreButton.className = "load-more-button";
 loadMoreButton.textContent = "Load more resources ↓";
 loadMoreButton.hidden = true;
 
-grid.insertAdjacentElement("afterend", loadMoreButton);
+if (grid) {
+  grid.insertAdjacentElement("afterend", loadMoreButton);
+}
 
 /* =========================================
    RESOURCE HELPERS
@@ -174,6 +260,46 @@ function formatLabel(value) {
   return String(value)
     .replace(/[-_]/g, " ")
     .replace(/\b\w/g, letter => letter.toUpperCase());
+}
+
+function safeText(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return "";
+  }
+
+  if (Array.isArray(value)) {
+    return value
+      .filter(Boolean)
+      .map(String)
+      .join(", ");
+  }
+
+  if (typeof value === "object") {
+    return "";
+  }
+
+  return String(value);
+}
+
+function getSafeUrl(value) {
+  try {
+    const url = new URL(value, window.location.href);
+
+    if (
+      url.protocol === "https:" ||
+      url.protocol === "http:"
+    ) {
+      return url.href;
+    }
+  } catch (error) {
+    return "";
+  }
+
+  return "";
 }
 
 /* =========================================
@@ -281,6 +407,72 @@ function populateFilters() {
 }
 
 /* =========================================
+   CREATE RESOURCE METADATA
+   Only display fields present in the data.
+   ========================================= */
+
+function createMetadata(item) {
+  const metadata = document.createElement("div");
+  metadata.className = "resource-meta";
+
+  const fields = [
+    {
+      label: "Category",
+      value: item.category
+    },
+    {
+      label: "Publisher",
+      value: item.owner
+    },
+    {
+      label: "Compatibility",
+      value:
+        item.compatibility ||
+        item.supportedAgents ||
+        item.supportedPlatforms
+    },
+    {
+      label: "License",
+      value: item.license
+    },
+    {
+      label: "Difficulty",
+      value: item.difficulty
+    },
+    {
+      label: "Resource type",
+      value: item.type || "Skill"
+    }
+  ];
+
+  let visibleFields = 0;
+
+  fields.forEach(field => {
+    const value = safeText(field.value);
+
+    if (!value) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "resource-meta-item";
+
+    const label = document.createElement("span");
+    label.className = "resource-meta-label";
+    label.textContent = field.label;
+
+    const content = document.createElement("span");
+    content.className = "resource-meta-value";
+    content.textContent = value;
+
+    wrapper.append(label, content);
+    metadata.appendChild(wrapper);
+
+    visibleFields++;
+  });
+
+  return visibleFields ? metadata : null;
+}
+
+/* =========================================
    RESOURCE CARD
    ========================================= */
 
@@ -305,7 +497,8 @@ function createCard(item) {
   title.textContent = getItemName(item);
 
   const description = document.createElement("p");
-  description.textContent = item.description || "";
+  description.textContent =
+    item.description || "No description available.";
 
   const quality = getQuality(item);
 
@@ -316,13 +509,23 @@ function createCard(item) {
   qualityBadge.textContent = quality.label;
   qualityBadge.title = quality.explanation;
 
+  const qualityNote = document.createElement("small");
+  qualityNote.className = "resource-quality-note";
+  qualityNote.textContent = quality.explanation;
+
+  const metadata = createMetadata(item);
+
   const tags = document.createElement("div");
   tags.className = "resource-tags";
 
-  (Array.isArray(item.tags) ? item.tags : []).forEach(tag => {
+  (
+    Array.isArray(item.tags)
+      ? item.tags
+      : []
+  ).forEach(tag => {
     const label = document.createElement("span");
 
-    label.textContent = tag;
+    label.textContent = String(tag);
     tags.appendChild(label);
   });
 
@@ -336,19 +539,29 @@ function createCard(item) {
     title,
     description,
     qualityBadge,
-    tags,
-    detailLink
+    qualityNote
   );
 
-  if (item.url) {
+  if (metadata) {
+    card.appendChild(metadata);
+  }
+
+  if (tags.childElementCount > 0) {
+    card.appendChild(tags);
+  }
+
+  card.appendChild(detailLink);
+
+  const originalUrl = getSafeUrl(item.url);
+
+  if (originalUrl) {
     const originalLink = document.createElement("a");
 
     originalLink.className = "resource-link";
-    originalLink.href = item.url;
+    originalLink.href = originalUrl;
     originalLink.target = "_blank";
     originalLink.rel = "noopener noreferrer";
-    originalLink.textContent =
-      "Visit original repository ↗";
+    originalLink.textContent = "Visit original repository ↗";
 
     card.appendChild(originalLink);
   }
@@ -372,9 +585,19 @@ function getFilteredResources() {
       item.owner,
       item.category,
       item.type,
+      item.license,
+      item.difficulty,
+      item.compatibility,
+      item.supportedAgents,
+      item.supportedPlatforms,
       ...(Array.isArray(item.tags) ? item.tags : [])
     ]
       .filter(Boolean)
+      .map(value =>
+        typeof value === "object"
+          ? ""
+          : String(value)
+      )
       .join(" ")
       .toLowerCase();
 
