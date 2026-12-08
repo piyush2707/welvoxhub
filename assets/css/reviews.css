@@ -1,0 +1,363 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #f2f0e9;
+  --ink: #171717;
+  --muted: #77766f;
+  --lime: #d7ff64;
+  --red: #ed5b45;
+  --line: rgba(23,23,23,.18);
+  --heading: "Space Grotesk", sans-serif;
+  --body: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.top-strip {
+  padding: 11px;
+  text-align: center;
+  background: var(--ink);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.header {
+  min-height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--heading);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.back-link {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 7%;
+}
+
+.hero {
+  padding: 100px 0 65px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin: 25px 0;
+  font-family: var(--heading);
+  font-size: clamp(55px, 10vw, 105px);
+  line-height: .95;
+  letter-spacing: -.075em;
+}
+
+.hero h1 span {
+  color: #8b8b80;
+}
+
+.hero p {
+  max-width: 440px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.rating-overview {
+  padding: 35px;
+  background: var(--ink);
+  color: white;
+}
+
+.average {
+  margin-top: 15px;
+  font-family: var(--heading);
+  font-size: 65px;
+  font-weight: 600;
+}
+
+.stars {
+  color: var(--lime);
+  font-size: 25px;
+  letter-spacing: 4px;
+}
+
+.rating-overview p {
+  margin-top: 10px;
+  color: #aaa9a1;
+  font-size: 12px;
+}
+
+.review-form-section,
+.reviews-section {
+  padding: 85px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  margin: 18px 0 35px;
+  font-family: var(--heading);
+  font-size: clamp(35px, 6vw, 58px);
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+h2 span {
+  color: var(--red);
+}
+
+form {
+  max-width: 650px;
+}
+
+label {
+  display: block;
+  margin: 25px 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+label small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #e9e7df;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.rating-input {
+  display: flex;
+  gap: 8px;
+}
+
+.rating-input button {
+  border: 0;
+  background: transparent;
+  color: #b7b5ab;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+.rating-input button.active {
+  color: #d39b22;
+}
+
+.rating-hint {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.submit-button {
+  margin-top: 22px;
+  padding: 17px 25px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.submit-button:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.form-message {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #36733c;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.section-heading > span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.reviews-list {
+  display: grid;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.review-card {
+  padding: 25px;
+  background: #e8e6de;
+  border: 1px solid var(--line);
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.reviewer {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.review-date {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.review-stars {
+  color: #b78012;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.delete-review {
+  margin-top: 18px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.empty-message {
+  padding: 45px 20px;
+  margin-top: 30px;
+  background: #e8e6de;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.privacy-note {
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 35px 7%;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer p,
+footer > span {
+  color: #aaa9a1;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .header {
+    min-height: 68px;
+  }
+
+  .hero {
+    padding-top: 75px;
+  }
+
+  .rating-overview {
+    padding: 25px;
+  }
+
+  .review-form-section,
+  .reviews-section {
+    padding: 65px 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .review-card-top {
+    flex-direction: column;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
