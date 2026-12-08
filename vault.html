@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Your personal WelvoxHub library. Save, organize and track useful resources.">
+  <title>My Vault — WelvoxHub</title>
+  <link rel="stylesheet" href="assets/css/vault.css">
+</head>
+<body>
+  <div class="ticker">WELVOXHUB ✳ MY VAULT ✳ YOUR PERSONAL RESOURCE SPACE ✳</div>
+
+  <header class="header">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="skills.html">Skills</a>
+      <a class="active" href="vault.html">My Vault</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">YOUR SPACE / YOUR DISCOVERIES</span>
+      <h1>Your world.<br><span>Your Vault.</span></h1>
+      <p>A personal home for the resources, ideas and opportunities you want to keep.</p>
+      <div class="hero-note">
+        <span>PRIVATE TO THIS BROWSER</span>
+        <span>NO ACCOUNT REQUIRED</span>
+      </div>
+    </section>
+
+    <section class="vault-area">
+      <div class="stats">
+        <div><strong id="totalCount">0</strong><span>SAVED ITEMS</span></div>
+        <div><strong id="progressCount">0</strong><span>IN PROGRESS</span></div>
+        <div><strong id="doneCount">0</strong><span>COMPLETED</span></div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BUILD YOUR PERSONAL LIBRARY</span>
+          <h2>Add a resource<span>.</span></h2>
+        </div>
+      </div>
+
+      <form id="resourceForm" class="add-form">
+        <label for="itemTitle">Resource title *</label>
+        <input id="itemTitle" maxlength="100" required placeholder="e.g. Claude Agent Skills">
+
+        <label for="itemUrl">Resource URL *</label>
+        <input id="itemUrl" type="url" required placeholder="https://example.com">
+
+        <label for="itemType">Resource type</label>
+        <select id="itemType">
+          <option>Skill</option>
+          <option>AI Tool</option>
+          <option>Project</option>
+          <option>Learning</option>
+          <option>Opportunity</option>
+          <option>Website</option>
+          <option>Other</option>
+        </select>
+
+        <label for="itemCollection">Collection</label>
+        <input id="itemCollection" maxlength="40" list="collectionOptions" placeholder="General">
+        <datalist id="collectionOptions">
+          <option value="General">
+          <option value="AI & Skills">
+          <option value="Ideas">
+          <option value="Learning">
+          <option value="Opportunities">
+        </datalist>
+
+        <label for="itemNotes">Notes (optional)</label>
+        <textarea id="itemNotes" maxlength="500" rows="3" placeholder="Why do you want to save this?"></textarea>
+
+        <button class="primary-button" type="submit">Save to My Vault ↗</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+
+      <div class="library-heading">
+        <div>
+          <span class="eyebrow">YOUR COLLECTION</span>
+          <h2>Saved discoveries<span>.</span></h2>
+        </div>
+        <button id="exportButton" class="outline-button" type="button">Export backup ↓</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search your vault..." aria-label="Search saved resources">
+        <select id="typeFilter" aria-label="Filter by type">
+          <option value="all">All types</option>
+          <option>Skill</option>
+          <option>AI Tool</option>
+          <option>Project</option>
+          <option>Learning</option>
+          <option>Opportunity</option>
+          <option>Website</option>
+          <option>Other</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter by progress">
+          <option value="all">All progress</option>
+          <option value="Not Started">Not Started</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="collection-row">
+        <span>COLLECTIONS</span>
+        <div id="collectionFilters" class="collection-filters"></div>
+      </div>
+
+      <div id="itemGrid" class="item-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <span>✳</span>
+        <h3>Your Vault starts here.</h3>
+        <p>Save your first useful resource using the form above.</p>
+      </div>
+
+      <div class="backup-panel">
+        <div>
+          <span class="eyebrow">MOVE YOUR LIBRARY</span>
+          <h3>Have a backup?</h3>
+          <p>Import a JSON backup previously exported from My Vault.</p>
+        </div>
+        <label class="upload-button">
+          Import backup ↑
+          <input id="importFile" type="file" accept=".json,application/json">
+        </label>
+      </div>
+      <p class="privacy-note">Your saved items stay in this browser on this device. Clearing browser data may erase them. Export a backup to keep a copy. This version does not sync between devices.</p>
+    </section>
+
+    <section class="closing">
+      <span class="eyebrow">KEEP DISCOVERING</span>
+      <h2>Save what matters.<br>Build what’s next<span>.</span></h2>
+      <a href="explore.html">Explore WelvoxHub ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <span>DISCOVER. LEARN. CREATE. BUILD.</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+
+  <script src="assets/js/vault.js"></script>
+</body>
+</html>
