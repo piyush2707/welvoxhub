@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Discover startup tools, business resources, idea validation guides and founder learning resources on WelvoxHub.">
+  <title>Startup Hub — WelvoxHub</title>
+  <link rel="stylesheet" href="assets/css/startups.css">
+</head>
+<body>
+  <div class="ticker">
+    WELVOXHUB ✳ STARTUP HUB ✳ TURN IDEAS INTO ACTION ✳
+  </div>
+
+  <header class="header">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="skills.html">Skills</a>
+      <a href="ai-tools.html">AI Tools</a>
+      <a href="students.html">Students</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">THE ENTREPRENEUR HUB / 004</span>
+      <h1>Ideas are<br><span>only the start.</span></h1>
+      <p>
+        Discover practical tools and resources to research your market,
+        test an idea, build a product and grow a business.
+      </p>
+      <div class="hero-note">
+        <span>FOR BUILDERS & FOUNDERS</span>
+        <span>GLOBAL / 004</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <span class="eyebrow">FROM FIRST THOUGHT TO FIRST CUSTOMER</span>
+      <h2>Build with<br>more clarity<span>.</span></h2>
+      <p>
+        Starting something new can feel overwhelming. Find useful
+        resources for the decisions that move a business forward.
+      </p>
+    </section>
+
+    <section class="directory">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE FOUNDER TOOLKIT</span>
+          <h2>Explore resources<span>.</span></h2>
+        </div>
+        <span id="resourceCount">Loading...</span>
+      </div>
+
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search tools, research, planning..."
+          aria-label="Search startup resources"
+        >
+      </div>
+
+      <div class="filters">
+        <select id="categoryFilter" aria-label="Filter startup resources">
+          <option value="all">All categories</option>
+          <option value="ideas">Ideas & validation</option>
+          <option value="planning">Business planning</option>
+          <option value="research">Market research</option>
+          <option value="building">Build a product</option>
+          <option value="growth">Marketing & growth</option>
+          <option value="funding">Funding & finance</option>
+        </select>
+      </div>
+
+      <div class="resource-grid" id="resourceGrid">
+        <p class="message">Loading startup resources...</p>
+      </div>
+
+      <p class="message empty" id="emptyState" hidden>
+        No matching resources. Try another search or category.
+      </p>
+
+      <p class="notice">
+        WelvoxHub is an independent discovery directory. External services
+        may have free, paid or limited plans. Check their current terms,
+        pricing and eligibility before relying on them.
+      </p>
+    </section>
+
+    <section class="callout">
+      <span class="eyebrow">START SMALL. THINK BIG.</span>
+      <h2>Your next idea<br>deserves a <span>real chance.</span></h2>
+      <a href="explore.html">Explore more on WelvoxHub ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <span>DISCOVER. LEARN. CREATE. BUILD.</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+
+  <script src="assets/js/startups.js"></script>
+</body>
+</html>
