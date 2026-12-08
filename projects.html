@@ -5,17 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f2f0e9">
+
   <title>Project Lab — WelvoxHub</title>
+
   <meta name="description" content="Discover practical project ideas and turn them into buildable plans with WelvoxHub Project Lab.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/projects.css">
+
   <script src="assets/js/projects.js" defer></script>
 </head>
+
 <body>
+
   <header class="site-header">
     <a class="brand" href="index.html">welvox<span>hub</span><i>.</i></a>
+
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="explore.html">Explore</a>
@@ -23,21 +32,40 @@
       <a href="learning.html">Learning</a>
       <a class="active" href="projects.html">Project Lab</a>
     </nav>
-    <a class="nav-cta" href="#lab">Explore ideas <span>↗</span></a>
+
+    <a class="nav-cta" href="#lab">
+      Explore ideas <span>↗</span>
+    </a>
   </header>
 
   <main>
+
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> THE IDEA PLAYGROUND</p>
-        <h1>Ideas are easy.<br><em>Building is magic.</em></h1>
-        <p class="hero-description">Find your next project, discover what it takes, and turn a spark of curiosity into something real.</p>
-        <a class="primary-button" href="#lab">Find your next project <span>↘</span></a>
+        <p class="eyebrow">
+          <span></span> THE IDEA PLAYGROUND
+        </p>
+
+        <h1>
+          Ideas are easy.<br>
+          <em>Building is magic.</em>
+        </h1>
+
+        <p class="hero-description">
+          Find your next project, discover what it takes,
+          and turn a spark of curiosity into something real.
+        </p>
+
+        <a class="primary-button" href="#lab">
+          Find your next project <span>↘</span>
+        </a>
       </div>
+
       <div class="hero-art" aria-label="Project Lab illustration">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="orbit-core">✳</div>
+
         <span class="art-tag tag-one">IDEA →</span>
         <span class="art-tag tag-two">MAKE IT REAL</span>
         <span class="art-star">✦</span>
@@ -46,27 +74,43 @@
 
     <div class="ticker" aria-label="Project Lab themes">
       <div class="ticker-track">
-        <span>MAKE SOMETHING USEFUL ✳</span><span>START SMALL, THINK BIG ✳</span>
-        <span>BUILD YOUR NEXT IDEA ✳</span><span>MAKE SOMETHING USEFUL ✳</span>
-        <span>START SMALL, THINK BIG ✳</span><span>BUILD YOUR NEXT IDEA ✳</span>
+        <span>MAKE SOMETHING USEFUL ✳</span>
+        <span>START SMALL, THINK BIG ✳</span>
+        <span>BUILD YOUR NEXT IDEA ✳</span>
+        <span>MAKE SOMETHING USEFUL ✳</span>
+        <span>START SMALL, THINK BIG ✳</span>
+        <span>BUILD YOUR NEXT IDEA ✳</span>
       </div>
     </div>
 
     <section class="lab-section" id="lab">
+
       <div class="section-heading">
         <div>
           <p class="eyebrow">YOUR NEXT BIG THING</p>
           <h2>Explore the lab<span>.</span></h2>
-          <p class="muted">A collection of ideas you can actually start building.</p>
+          <p class="muted">
+            A collection of ideas you can actually start building.
+          </p>
         </div>
-        <button class="surprise-button" id="surpriseBtn" type="button">Surprise me <span>✳</span></button>
+
+        <button class="surprise-button" id="surpriseBtn" type="button">
+          Surprise me <span>✳</span>
+        </button>
       </div>
 
       <div class="filter-panel">
+
         <label class="search-box">
           <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Search project ideas..." aria-label="Search project ideas">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search project ideas..."
+            aria-label="Search project ideas"
+          >
         </label>
+
         <select id="categoryFilter" aria-label="Filter by category">
           <option value="all">All categories</option>
           <option value="AI">AI</option>
@@ -75,48 +119,91 @@
           <option value="Design">Design</option>
           <option value="Creator">Creator</option>
         </select>
+
         <select id="difficultyFilter" aria-label="Filter by difficulty">
           <option value="all">All levels</option>
           <option value="Beginner">Beginner</option>
           <option value="Intermediate">Intermediate</option>
           <option value="Advanced">Advanced</option>
         </select>
+
         <select id="timeFilter" aria-label="Filter by build time">
           <option value="all">Any duration</option>
           <option value="short">Under 1 week</option>
           <option value="medium">1–4 weeks</option>
           <option value="long">Over 4 weeks</option>
         </select>
+
       </div>
 
       <div class="results-line">
         <span id="resultCount">Loading ideas...</span>
-        <button id="savedToggle" class="saved-toggle" type="button" aria-pressed="false">♡ Saved ideas</button>
+
+        <button
+          id="savedToggle"
+          class="saved-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          ♡ Saved ideas
+        </button>
       </div>
 
-      <div class="project-grid" id="projectGrid" aria-live="polite"></div>
-      <p class="empty-state" id="emptyState" hidden>No projects found. Try changing your filters.</p>
+      <div
+        class="project-grid"
+        id="projectGrid"
+        aria-live="polite"
+      ></div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        No projects found. Try changing your filters.
+      </p>
+
     </section>
 
     <section class="build-banner">
       <div>
         <p class="eyebrow">DON'T WAIT FOR PERFECT</p>
-        <h2>Your next project<br>starts with <em>one step.</em></h2>
+
+        <h2>
+          Your next project<br>
+          starts with <em>one step.</em>
+        </h2>
       </div>
-      <a href="#lab" class="banner-link">Find an idea <span>↗</span></a>
+
+      <a href="#lab" class="banner-link">
+        Find an idea <span>↗</span>
+      </a>
+
       <span class="banner-symbol">✳</span>
     </section>
+
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="index.html">welvox<span>hub</span><i>.</i></a>
+    <a class="brand" href="index.html">
+      welvox<span>hub</span><i>.</i>
+    </a>
+
     <p>Discover more. Learn more. Build more.</p>
+
     <span>© 2026 WelvoxHub</span>
   </footer>
 
   <dialog class="project-dialog" id="projectDialog">
-    <button class="dialog-close" id="dialogClose" aria-label="Close project details">×</button>
+    <button
+      class="dialog-close"
+      id="dialogClose"
+      aria-label="Close project details"
+    >
+      ×
+    </button>
+
     <div id="dialogContent"></div>
   </dialog>
+
+  <!-- My Vault integration -->
+  <script src="assets/js/vault-save.js" defer></script>
+
 </body>
 </html>
