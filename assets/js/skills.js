@@ -1,4 +1,3 @@
-
 const grid = document.getElementById("resourceGrid");
 const search = document.getElementById("searchInput");
 const category = document.getElementById("categoryFilter");
@@ -8,6 +7,24 @@ const empty = document.getElementById("emptyState");
 
 let resources = [];
 
+function getItemName(item) {
+  return item.name || item.title || "Untitled resource";
+}
+
+function getCategory(item) {
+  return item.category || "uncategorized";
+}
+
+function getSource(item) {
+  return item.sourceType || "unspecified";
+}
+
+function formatLabel(value) {
+  return String(value)
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, letter => letter.toUpperCase());
+}
+
 function getDetailUrl(item) {
   const params = new URLSearchParams();
   params.set("type", "Skill");
@@ -15,10 +32,52 @@ function getDetailUrl(item) {
   if (item.id) {
     params.set("id", String(item.id));
   } else {
-    params.set("name", item.name);
+    params.set("name", getItemName(item));
   }
 
   return "resource.html?" + params.toString();
+}
+
+function populateFilters() {
+  const categories = [
+    ...new Set(resources.map(getCategory))
+  ].sort();
+
+  const sources = [
+    ...new Set(resources.map(getSource))
+  ].sort();
+
+  category.replaceChildren();
+
+  const allCategories = document.createElement("option");
+  allCategories.value = "all";
+  allCategories.textContent = "All categories";
+  category.appendChild(allCategories);
+
+  categories.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = formatLabel(value);
+    category.appendChild(option);
+  });
+
+  source.replaceChildren();
+
+  const allSources = document.createElement("option");
+  allSources.value = "all";
+  allSources.textContent = "All sources";
+  source.appendChild(allSources);
+
+  sources.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent =
+      value === "unspecified"
+        ? "Unspecified source"
+        : formatLabel(value);
+
+    source.appendChild(option);
+  });
 }
 
 function createCard(item) {
@@ -39,7 +98,7 @@ function createCard(item) {
   top.append(type, sourceLabel);
 
   const title = document.createElement("h3");
-  title.textContent = item.name;
+  title.textContent = getItemName(item);
 
   const description = document.createElement("p");
   description.textContent = item.description || "";
@@ -58,21 +117,24 @@ function createCard(item) {
   detailLink.href = getDetailUrl(item);
   detailLink.textContent = "View details ↗";
 
-  const originalLink = document.createElement("a");
-  originalLink.className = "resource-link";
-  originalLink.href = item.url;
-  originalLink.target = "_blank";
-  originalLink.rel = "noopener noreferrer";
-  originalLink.textContent = "Visit original repository ↗";
-
   card.append(
     top,
     title,
     description,
     tags,
-    detailLink,
-    originalLink
+    detailLink
   );
+
+  if (item.url) {
+    const originalLink = document.createElement("a");
+    originalLink.className = "resource-link";
+    originalLink.href = item.url;
+    originalLink.target = "_blank";
+    originalLink.rel = "noopener noreferrer";
+    originalLink.textContent = "Visit original repository ↗";
+
+    card.appendChild(originalLink);
+  }
 
   return card;
 }
@@ -84,24 +146,32 @@ function renderResources() {
 
   const filtered = resources.filter(item => {
     const text = [
-      item.name,
+      getItemName(item),
       item.description,
       item.owner,
       item.category,
+      item.type,
       ...(Array.isArray(item.tags) ? item.tags : [])
-    ].join(" ").toLowerCase();
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
 
     const matchesSearch = text.includes(query);
 
     const matchesCategory =
       selectedCategory === "all" ||
-      item.category === selectedCategory;
+      getCategory(item) === selectedCategory;
 
     const matchesSource =
       selectedSource === "all" ||
-      item.sourceType === selectedSource;
+      getSource(item) === selectedSource;
 
-    return matchesSearch && matchesCategory && matchesSource;
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesSource
+    );
   });
 
   grid.replaceChildren();
@@ -129,6 +199,8 @@ async function loadResources() {
     }
 
     resources = data;
+
+    populateFilters();
     renderResources();
 
   } catch (error) {
