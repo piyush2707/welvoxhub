@@ -1,0 +1,143 @@
+
+[
+  {
+    "id": "aicte-internships",
+    "title": "AICTE National Internship Portal",
+    "category": "internship",
+    "region": "India",
+    "sourceType": "Official government portal",
+    "description": "Explore internship listings for students through India's AICTE National Internship Portal.",
+    "url": "https://internship.aicte-india.org/",
+    "tags": ["students", "government", "internships", "India"]
+  },
+  {
+    "id": "national-scholarship-portal",
+    "title": "National Scholarship Portal",
+    "category": "scholarship",
+    "region": "India",
+    "sourceType": "Official government portal",
+    "description": "Explore scholarship schemes listed through the Government of India's National Scholarship Portal.",
+    "url": "https://scholarships.gov.in/",
+    "tags": ["students", "scholarships", "government", "India"]
+  },
+  {
+    "id": "internshala",
+    "title": "Internshala",
+    "category": "internship",
+    "region": "India",
+    "sourceType": "Opportunity platform",
+    "description": "Search internship opportunities across different fields and experience levels.",
+    "url": "https://internshala.com/",
+    "tags": ["students", "internships", "work experience"]
+  },
+  {
+    "id": "niti-aayog-internship",
+    "title": "NITI Aayog Internship",
+    "category": "internship",
+    "region": "India",
+    "sourceType": "Official government programme",
+    "description": "Visit NITI Aayog's official website for internship programme information and application notices.",
+    "url": "https://www.niti.gov.in/internship",
+    "tags": ["policy", "research", "government", "India"]
+  },
+  {
+    "id": "startup-india",
+    "title": "Startup India",
+    "category": "startup",
+    "region": "India",
+    "sourceType": "Official government initiative",
+    "description": "Explore startup support, programmes, learning resources and government initiatives.",
+    "url": "https://www.startupindia.gov.in/",
+    "tags": ["founders", "entrepreneurs", "startups", "India"]
+  },
+  {
+    "id": "mit-solve",
+    "title": "MIT Solve",
+    "category": "competition",
+    "region": "International",
+    "sourceType": "Programme and challenge platform",
+    "description": "Discover challenges and innovation programmes focused on solving global problems.",
+    "url": "https://solve.mit.edu/",
+    "tags": ["innovation", "social impact", "global", "competition"]
+  },
+  {
+    "id": "erasmus-plus",
+    "title": "Erasmus+",
+    "category": "scholarship",
+    "region": "International",
+    "sourceType": "Official European Union programme",
+    "description": "Explore European Union education, training, youth and sport opportunities.",
+    "url": "https://erasmus-plus.ec.europa.eu/",
+    "tags": ["education", "study abroad", "Europe", "international"]
+  },
+  {
+    "id": "unstop",
+    "title": "Unstop",
+    "category": "competition",
+    "region": "India and international",
+    "sourceType": "Opportunity platform",
+    "description": "Discover competitions, hackathons, hiring challenges and student programmes.",
+    "url": "https://unstop.com/",
+    "tags": ["students", "hackathons", "competitions", "careers"]
+  },
+  {
+    "id": "google-for-startups",
+    "title": "Google for Startups",
+    "category": "startup",
+    "region": "International",
+    "sourceType": "Official company programme directory",
+    "description": "Explore programmes, resources and support for eligible startup founders.",
+    "url": "https://startup.google.com/",
+    "tags": ["founders", "startups", "technology", "global"]
+  },
+  {
+    "id": "aws-activate",
+    "title": "AWS Activate",
+    "category": "grant",
+    "region": "International",
+    "sourceType": "Official company programme",
+    "description": "Review AWS Activate programme information and eligibility for startup support.",
+    "url": "https://aws.amazon.com/activate/",
+    "tags": ["startups", "cloud", "founders", "technology"]
+  },
+  {
+    "id": "wellfound",
+    "title": "Wellfound",
+    "category": "internship",
+    "region": "International",
+    "sourceType": "Opportunity platform",
+    "description": "Explore startup jobs and career opportunities with companies around the world.",
+    "url": "https://wellfound.com/",
+    "tags": ["jobs", "startups", "careers", "international"]
+  },
+  {
+    "id": "commonwealth-scholarships",
+    "title": "Commonwealth Scholarships",
+    "category": "scholarship",
+    "region": "Eligible Commonwealth countries",
+    "sourceType": "Official scholarship programme",
+    "description": "Explore scholarship information, eligible countries and application guidance.",
+    "url": "https://cscuk.fcdo.gov.uk/scholarships/",
+    "tags": ["higher education", "international", "scholarships"]
+  },
+  {
+    "id": "f6s",
+    "title": "F6S",
+    "category": "grant",
+    "region": "International",
+    "sourceType": "Startup programme platform",
+    "description": "Discover startup accelerators, funding programmes and founder opportunities.",
+    "url": "https://www.f6s.com/",
+    "tags": ["founders", "accelerators", "funding", "startups"]
+  },
+  {
+    "id": "ycombinator",
+    "title": "Y Combinator",
+    "category": "fellowship",
+    "region": "International",
+    "sourceType": "Official accelerator programme",
+    "description": "Explore the accelerator, founder resources and application information.",
+    "url": "https://www.ycombinator.com/",
+    "tags": ["founders", "accelerator", "startups", "funding"]
+  }
+]
