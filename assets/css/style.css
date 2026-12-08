@@ -153,31 +153,28 @@ a {
   animation: reveal-up 1s both;
 }
 
-/* DISCOVER WORD AND WELVOX LOGO */
+/* DISCOVER WORD */
 
 .discover-word {
   display: inline-block;
-  position: relative;
   white-space: nowrap;
 }
 
-.discover-word::after {
-  content: "";
-  position: absolute;
+/* ACTUAL WELVOX SVG IMAGE */
+
+.discover-mark {
+  display: inline-block;
   width: .43em;
   height: .43em;
-  left: calc(100% + .17em);
-  top: 50%;
-  transform: translateY(-50%);
-  background-image: url("../images/welvox-symbol.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
+  object-fit: contain;
+  vertical-align: .02em;
+  margin-left: .16em;
   animation: welvox-roll 5s linear infinite;
-  transform-origin: center;
+  transform-origin: center center;
+  will-change: transform;
 }
 
-/* TEXT STYLES */
+/* SECOND HEADLINE LINE */
 
 .outline-text {
   color: transparent;
@@ -213,6 +210,8 @@ a {
   color: var(--paper);
   transform: rotate(45deg);
 }
+
+/* HERO SEARCH */
 
 .hero-search {
   display: inline-block;
@@ -420,11 +419,11 @@ a {
 
 @keyframes welvox-roll {
   from {
-    rotate: 0deg;
+    transform: rotate(0deg);
   }
 
   to {
-    rotate: 360deg;
+    transform: rotate(360deg);
   }
 }
 
@@ -477,20 +476,14 @@ a {
     font-size: clamp(76px, 19vw, 135px);
     margin: 95px 0;
     line-height: .9;
+    letter-spacing: -.095em;
   }
 
-  .discover-word::after {
+  .discover-mark {
     width: .35em;
     height: .35em;
-    left: calc(100% + .13em);
-  }
-
-  .hero-stamp {
-    width: 75px;
-    height: 75px;
-    right: 8%;
-    top: 32%;
-    font-size: 7px;
+    margin-left: .13em;
+    vertical-align: .02em;
   }
 
   .hero-description {
