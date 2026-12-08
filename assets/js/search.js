@@ -12,7 +12,7 @@
     { file: "data/learning-paths.json", type: "Learning", page: "learning.html" }
   ];
 
-  const elements = {
+  const el = {
     form: document.getElementById("globalSearchForm"),
     input: document.getElementById("globalSearchInput"),
     grid: document.getElementById("resultsGrid"),
@@ -31,11 +31,11 @@
   let activeFilter = "all";
   let searchTerm = "";
 
-  if (elements.year) {
-    elements.year.textContent = new Date().getFullYear();
+  if (el.year) {
+    el.year.textContent = new Date().getFullYear();
   }
 
-  function safeText(value) {
+  function text(value) {
     return typeof value === "string" ? value : "";
   }
 
@@ -56,90 +56,57 @@
   }
 
   function makeResource(item, config, index) {
-    const title = safeText(item.name || item.title);
-    const description = safeText(item.description);
+    const title = text(item.name || item.title);
 
     if (!title) return null;
 
+    const description = text(item.description);
+    const extras = [];
+
+    if (Array.isArray(item.tags)) extras.push(...item.tags);
+    if (Array.isArray(item.tools)) extras.push(...item.tools);
+    if (Array.isArray(item.skills)) extras.push(...item.skills);
+
+    const category = text(item.category);
     let url = safeUrl(item.url);
-    let extra = [];
-
-    if (Array.isArray(item.tags)) {
-      extra.push(...item.tags);
-    }
-
-    if (Array.isArray(item.tools)) {
-      extra.push(...item.tools);
-    }
-
-    if (Array.isArray(item.skills)) {
-      extra.push(...item.skills);
-    }
-
-    let category = safeText(item.category);
 
     if (config.type === "Skill") {
-      extra.push(item.owner, item.type, item.sourceType);
-    }
-
-    if (config.type === "AI Tool") {
-      extra.push(item.category);
+      extras.push(item.owner, item.type, item.sourceType);
     }
 
     if (config.type === "Opportunity") {
-      extra.push(item.region, item.sourceType);
+      extras.push(item.region, item.sourceType);
     }
 
     if (config.type === "Project") {
-      extra.push(item.difficulty, item.duration, item.outcome);
+      extras.push(item.difficulty, item.duration, item.outcome);
       url = "projects.html";
     }
 
     if (config.type === "Learning") {
-      extra.push(item.level, item.duration);
-
-      if (Array.isArray(item.steps)) {
-        item.steps.forEach(step => {
-          extra.push(step.title, step.description);
-
-          if (!url && step.url) {
-            url = safeUrl(step.url);
-          }
-        });
-      }
-
-      if (!url) {
-        url = "learning.html#paths";
-      }
+      extras.push(item.level, item.duration);
+      url = "learning.html";
     }
 
-    if (config.type === "Startup") {
-      extra.push(item.category);
-    }
+    if (!url) url = config.page;
 
-    if (config.type === "Creator") {
-      extra.push(item.category);
-    }
-
-    if (!url) {
-      url = config.page;
-    }
+    const searchText = [
+      title,
+      description,
+      category,
+      ...extras
+    ].filter(Boolean).join(" ").toLowerCase();
 
     return {
-      id: config.type.toLowerCase().replace(/\s+/g, "-") + "-" +
-        (safeText(item.id) || index),
+      id: config.type.toLowerCase().replace(/\s+/g, "-") +
+        "-" + (text(item.id) || index),
       title,
       description,
       type: config.type,
       category,
       url,
-      source: safeText(item.owner || item.sourceType || category || config.type),
-      searchText: [
-        title,
-        description,
-        category,
-        ...extra
-      ].filter(Boolean).join(" ").toLowerCase()
+      source: text(item.owner || item.sourceType || category || config.type),
+      searchText
     };
   }
 
@@ -208,51 +175,61 @@
     return article;
   }
 
-  function getFilteredResources() {
+  function matchesSearch(resource) {
+    if (!searchTerm) return true;
+
+    const words = searchTerm.split(/\s+/).filter(Boolean);
+
+    return words.every(word => resource.searchText.includes(word));
+  }
+
+  function getResults() {
     return resources.filter(resource => {
-      const matchesFilter =
+      const matchesType =
         activeFilter === "all" || resource.type === activeFilter;
 
-      const matchesSearch =
-        !searchTerm || resource.searchText.includes(searchTerm);
-
-      return matchesFilter && matchesSearch;
+      return matchesType && matchesSearch(resource);
     });
   }
 
   function render() {
-    if (!elements.grid) return;
+    if (!el.grid) return;
 
-    const results = getFilteredResources();
-
-    elements.grid.replaceChildren();
+    const results = getResults();
+    el.grid.replaceChildren();
 
     results.forEach((resource, index) => {
-      elements.grid.appendChild(createCard(resource, index));
+      el.grid.appendChild(createCard(resource, index));
     });
 
-    elements.count.textContent =
-      results.length + (results.length === 1 ? " result" : " results");
-
-    elements.total.textContent = resources.length;
-
-    elements.label.textContent = searchTerm
-      ? 'Results for "' + searchTerm + '"'
-      : activeFilter === "all"
-        ? "Showing all resources"
-        : "Showing " + activeFilter + " resources";
-
-    elements.empty.hidden = results.length !== 0;
-
-    if (elements.grid) {
-      elements.grid.hidden = results.length === 0;
+    if (el.count) {
+      el.count.textContent =
+        results.length + (results.length === 1 ? " result" : " results");
     }
+
+    if (el.total) {
+      el.total.textContent = resources.length;
+    }
+
+    if (el.label) {
+      el.label.textContent = searchTerm
+        ? 'Results for "' + searchTerm + '"'
+        : activeFilter === "all"
+          ? "Showing all resources"
+          : "Showing " + activeFilter + " resources";
+    }
+
+    if (el.empty) {
+      el.empty.hidden = results.length !== 0;
+    }
+
+    el.grid.hidden = results.length === 0;
   }
 
   function updateFilterButtons() {
-    if (!elements.filters) return;
+    if (!el.filters) return;
 
-    elements.filters.querySelectorAll("[data-filter]").forEach(button => {
+    el.filters.querySelectorAll("[data-filter]").forEach(button => {
       const active = button.dataset.filter === activeFilter;
 
       button.classList.toggle("active", active);
@@ -261,7 +238,7 @@
   }
 
   function runSearch(value) {
-    searchTerm = safeText(value).trim().toLowerCase();
+    searchTerm = text(value).trim().toLowerCase();
     render();
   }
 
@@ -269,85 +246,76 @@
     searchTerm = "";
     activeFilter = "all";
 
-    if (elements.input) {
-      elements.input.value = "";
-    }
+    if (el.input) el.input.value = "";
 
     updateFilterButtons();
     render();
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete("q");
+    window.history.replaceState({}, "", url);
   }
 
   async function initialize() {
-    if (!elements.grid) return;
+    if (!el.grid) return;
 
-    try {
-      const collections = await Promise.allSettled(
-        DATA_FILES.map(loadCollection)
-      );
+    const initialQuery =
+      new URLSearchParams(window.location.search).get("q") || "";
 
-      let failed = false;
+    if (el.input) {
+      el.input.value = initialQuery;
+    }
 
-      collections.forEach((result, index) => {
-        if (result.status === "fulfilled") {
-          resources.push(...result.value);
-        } else {
-          failed = true;
-          console.error(
-            "WelvoxHub search could not load:",
-            DATA_FILES[index].file,
-            result.reason
-          );
-        }
-      });
+    searchTerm = initialQuery.trim().toLowerCase();
 
-      if (elements.error) {
-        elements.error.hidden = !failed;
+    const collections = await Promise.allSettled(
+      DATA_FILES.map(loadCollection)
+    );
+
+    let failed = false;
+
+    collections.forEach((result, index) => {
+      if (result.status === "fulfilled") {
+        resources.push(...result.value);
+      } else {
+        failed = true;
+        console.error(
+          "WelvoxHub could not load:",
+          DATA_FILES[index].file,
+          result.reason
+        );
       }
+    });
 
-      resources.sort((a, b) =>
-        a.title.localeCompare(b.title)
-      );
+    resources.sort((a, b) => a.title.localeCompare(b.title));
 
-      render();
+    if (el.error) {
+      el.error.hidden = !failed;
+    }
 
-      if (resources.length === 0 && elements.error) {
-        elements.error.hidden = false;
-      }
+    render();
 
-    } catch (error) {
-      console.error("WelvoxHub search error:", error);
-
-      if (elements.error) {
-        elements.error.hidden = false;
-      }
-
-      if (elements.count) {
-        elements.count.textContent = "Unable to load resources";
-      }
-
-      if (elements.grid) {
-        elements.grid.replaceChildren();
-      }
+    if (resources.length === 0 && el.error) {
+      el.error.hidden = false;
     }
   }
 
-  if (elements.form) {
-    elements.form.addEventListener("submit", event => {
+  if (el.form) {
+    el.form.addEventListener("submit", event => {
       event.preventDefault();
-      runSearch(elements.input ? elements.input.value : "");
+      runSearch(el.input ? el.input.value : "");
     });
   }
 
-  if (elements.input) {
-    elements.input.addEventListener("input", event => {
+  if (el.input) {
+    el.input.addEventListener("input", event => {
       runSearch(event.target.value);
     });
   }
 
-  if (elements.filters) {
-    elements.filters.addEventListener("click", event => {
+  if (el.filters) {
+    el.filters.addEventListener("click", event => {
       const button = event.target.closest("[data-filter]");
-
       if (!button) return;
 
       activeFilter = button.dataset.filter;
@@ -360,26 +328,29 @@
     button.addEventListener("click", () => {
       const query = button.dataset.query || "";
 
-      if (elements.input) {
-        elements.input.value = query;
+      if (el.input) {
+        el.input.value = query;
+        el.input.focus();
       }
 
       runSearch(query);
-
-      if (elements.input) {
-        elements.input.focus();
-      }
     });
   });
 
-  if (elements.clear) {
-    elements.clear.addEventListener("click", clearAll);
+  if (el.clear) {
+    el.clear.addEventListener("click", clearAll);
   }
 
-  if (elements.reset) {
-    elements.reset.addEventListener("click", clearAll);
+  if (el.reset) {
+    el.reset.addEventListener("click", clearAll);
   }
 
-  initialize();
+  initialize().catch(error => {
+    console.error("WelvoxHub search failed:", error);
+
+    if (el.error) el.error.hidden = false;
+    if (el.count) el.count.textContent = "Unable to load resources";
+    if (el.grid) el.grid.replaceChildren();
+  });
 
 })();
