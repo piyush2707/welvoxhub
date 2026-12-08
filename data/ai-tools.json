@@ -1,0 +1,57 @@
+
+[
+  {
+    "name": "ChatGPT",
+    "category": "assistant",
+    "description": "An AI assistant for writing, learning, brainstorming, analysis and everyday tasks.",
+    "url": "https://chatgpt.com/"
+  },
+  {
+    "name": "Claude",
+    "category": "assistant",
+    "description": "An AI assistant for writing, reasoning, analysis and working with complex information.",
+    "url": "https://claude.ai/"
+  },
+  {
+    "name": "Google Gemini",
+    "category": "assistant",
+    "description": "Google's AI assistant for questions, ideas, productivity and multimodal tasks.",
+    "url": "https://gemini.google.com/"
+  },
+  {
+    "name": "Perplexity",
+    "category": "research",
+    "description": "An AI-powered search and research service for exploring questions and finding sources.",
+    "url": "https://www.perplexity.ai/"
+  },
+  {
+    "name": "GitHub Copilot",
+    "category": "coding",
+    "description": "An AI coding assistant integrated into supported development environments.",
+    "url": "https://github.com/features/copilot"
+  },
+  {
+    "name": "Hugging Face",
+    "category": "platform",
+    "description": "A platform for discovering, sharing and working with machine learning models and datasets.",
+    "url": "https://huggingface.co/"
+  },
+  {
+    "name": "Adobe Firefly",
+    "category": "creation",
+    "description": "Generative AI tools for creating and editing images and other creative content.",
+    "url": "https://firefly.adobe.com/"
+  },
+  {
+    "name": "Canva AI",
+    "category": "creation",
+    "description": "AI-powered creative features for designing presentations, graphics and visual content.",
+    "url": "https://www.canva.com/"
+  },
+  {
+    "name": "Google AI Studio",
+    "category": "platform",
+    "description": "A browser-based environment for experimenting with Google's generative AI models.",
+    "url": "https://aistudio.google.com/"
+  }
+]
