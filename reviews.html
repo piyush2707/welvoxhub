@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Share your experience and feedback about WelvoxHub.">
+  <title>Reviews — WelvoxHub</title>
+  <link rel="stylesheet" href="assets/css/reviews.css">
+</head>
+<body>
+  <div class="top-strip">WELVOXHUB ✳ YOUR VOICE MATTERS ✳</div>
+
+  <header class="header">
+    <a class="logo" href="index.html">welvox<span>hub.</span></a>
+    <a class="back-link" href="index.html">← Back home</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">THE WELVOXHUB EXPERIENCE</span>
+      <h1>Your voice.<br><span>Our next move.</span></h1>
+      <p>Tell us what you think. Your feedback helps make WelvoxHub better.</p>
+    </section>
+
+    <section class="rating-overview">
+      <div>
+        <span class="eyebrow">COMMUNITY RATING</span>
+        <div class="average" id="averageRating">—</div>
+        <div class="stars" id="averageStars">☆☆☆☆☆</div>
+        <p id="ratingCount">No reviews yet</p>
+      </div>
+    </section>
+
+    <section class="review-form-section">
+      <span class="eyebrow">LEAVE YOUR FEEDBACK</span>
+      <h2>Write a review<span>.</span></h2>
+
+      <form id="reviewForm">
+        <label for="reviewerName">Your name <small>(optional)</small></label>
+        <input id="reviewerName" type="text" maxlength="40"
+          placeholder="Enter your name">
+
+        <label>Your rating</label>
+        <div class="rating-input" id="ratingInput" role="group"
+          aria-label="Choose a star rating">
+          <button type="button" data-rating="1" aria-label="1 star">★</button>
+          <button type="button" data-rating="2" aria-label="2 stars">★</button>
+          <button type="button" data-rating="3" aria-label="3 stars">★</button>
+          <button type="button" data-rating="4" aria-label="4 stars">★</button>
+          <button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+        <p class="rating-hint" id="ratingHint">Select your rating</p>
+
+        <label for="reviewText">Your experience</label>
+        <textarea id="reviewText" rows="5" maxlength="1000"
+          placeholder="What do you like? What can we improve?" required></textarea>
+
+        <button class="submit-button" type="submit">Submit review ↗</button>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="reviews-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">WHAT PEOPLE THINK</span>
+          <h2>Recent reviews<span>.</span></h2>
+        </div>
+        <span id="reviewTotal">0 REVIEWS</span>
+      </div>
+
+      <div id="reviewsList" class="reviews-list"></div>
+      <p id="emptyMessage" class="empty-message">
+        No reviews yet. Be the first to share your experience!
+      </p>
+    </section>
+
+    <p class="privacy-note">
+      Reviews are stored only in this browser on this device.
+      They are not publicly shared or synced.
+    </p>
+  </main>
+
+  <footer>
+    <a class="logo" href="index.html">welvox<span>hub.</span></a>
+    <p>Discover. Learn. Create. Build.</p>
+    <span>© <span id="year"></span> WelvoxHub</span>
+  </footer>
+
+  <script src="assets/js/reviews.js"></script>
+</body>
+</html>
