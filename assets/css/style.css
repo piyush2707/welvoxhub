@@ -34,6 +34,8 @@ a {
   text-decoration: none;
 }
 
+/* ANNOUNCEMENT */
+
 .announcement {
   background: var(--ink);
   color: var(--paper);
@@ -54,6 +56,8 @@ a {
   font-weight: 700;
   letter-spacing: 2px;
 }
+
+/* HEADER */
 
 .site-header {
   min-height: 82px;
@@ -106,9 +110,11 @@ a {
   cursor: pointer;
 }
 
+/* HERO */
+
 .hero {
   min-height: 680px;
-  padding: 70px 8% 65px;
+  padding: 70px 8% 45px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -140,27 +146,38 @@ a {
 .hero h1 {
   font-family: var(--heading);
   font-size: clamp(90px, 17vw, 220px);
-  line-height: .78;
+  line-height: .85;
   letter-spacing: -.095em;
   font-weight: 600;
   margin: 75px 0;
   animation: reveal-up 1s both;
 }
 
-/* Welvox symbol before Discover */
-.hero h1::before {
-  content: "";
+/* DISCOVER WORD AND WELVOX LOGO */
+
+.discover-word {
   display: inline-block;
-  width: .53em;
-  height: .53em;
+  position: relative;
+  white-space: nowrap;
+}
+
+.discover-word::after {
+  content: "";
+  position: absolute;
+  width: .43em;
+  height: .43em;
+  left: calc(100% + .17em);
+  top: 50%;
+  transform: translateY(-50%);
   background-image: url("../images/welvox-symbol.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  vertical-align: .02em;
-  margin-right: .12em;
-  animation: logo-reveal .9s ease both;
+  animation: welvox-roll 5s linear infinite;
+  transform-origin: center;
 }
+
+/* TEXT STYLES */
 
 .outline-text {
   color: transparent;
@@ -170,6 +187,8 @@ a {
 .accent-dot {
   color: var(--red);
 }
+
+/* HERO BOTTOM */
 
 .hero-description {
   max-width: 370px;
@@ -195,23 +214,14 @@ a {
   transform: rotate(45deg);
 }
 
-.hero-stamp {
-  position: absolute;
-  right: 12%;
-  top: 38%;
-  width: 100px;
-  height: 100px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 1px;
-  transform: rotate(12deg);
+.hero-search {
+  display: inline-block;
+  align-self: stretch;
+  margin-top: 28px;
+  text-align: left;
 }
+
+/* INTRODUCTION */
 
 .intro-section {
   margin-top: 32px;
@@ -238,6 +248,8 @@ a {
   font-size: 14px;
   line-height: 1.9;
 }
+
+/* EXPLORE */
 
 .explore-section {
   padding: 120px 7%;
@@ -340,6 +352,8 @@ a {
   font-size: 25px;
 }
 
+/* CLOSING */
+
 .closing-section {
   padding: 130px 8%;
   background: var(--lime);
@@ -365,6 +379,8 @@ a {
   font-weight: 700;
 }
 
+/* FOOTER */
+
 .site-footer {
   background: var(--ink);
   color: var(--paper);
@@ -382,6 +398,8 @@ a {
   font-size: 11px;
 }
 
+/* ANIMATIONS */
+
 @keyframes marquee {
   to {
     transform: translateX(-33.333%);
@@ -393,24 +411,27 @@ a {
     opacity: 0;
     transform: translateY(45px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes logo-reveal {
+@keyframes welvox-roll {
   from {
-    opacity: 0;
-    transform: scale(.65) rotate(-25deg);
+    rotate: 0deg;
   }
+
   to {
-    opacity: 1;
-    transform: scale(1) rotate(0);
+    rotate: 360deg;
   }
 }
 
+/* MOBILE */
+
 @media (max-width: 700px) {
+
   .site-header {
     min-height: 70px;
     padding: 0 6%;
@@ -449,19 +470,19 @@ a {
 
   .hero {
     min-height: 590px;
-    padding: 50px 7%;
+    padding: 50px 7% 35px;
   }
 
   .hero h1 {
     font-size: clamp(76px, 19vw, 135px);
     margin: 95px 0;
+    line-height: .9;
   }
 
-  .hero h1::before {
-    width: .43em;
-    height: .43em;
-    margin-right: .10em;
-    vertical-align: .03em;
+  .discover-word::after {
+    width: .35em;
+    height: .35em;
+    left: calc(100% + .13em);
   }
 
   .hero-stamp {
@@ -481,6 +502,12 @@ a {
     width: 50px;
     height: 50px;
     flex-shrink: 0;
+  }
+
+  .hero-search {
+    width: 100%;
+    margin-top: 28px;
+    text-align: left;
   }
 
   .intro-section,
@@ -515,10 +542,15 @@ a {
   }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
 }
