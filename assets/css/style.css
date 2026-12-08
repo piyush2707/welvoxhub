@@ -147,6 +147,21 @@ a {
   animation: reveal-up 1s both;
 }
 
+/* Welvox symbol before Discover */
+.hero h1::before {
+  content: "";
+  display: inline-block;
+  width: .53em;
+  height: .53em;
+  background-image: url("../images/welvox-symbol.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: .02em;
+  margin-right: .12em;
+  animation: logo-reveal .9s ease both;
+}
+
 .outline-text {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--ink);
@@ -198,14 +213,11 @@ a {
   transform: rotate(12deg);
 }
 
-
 .intro-section {
   margin-top: 32px;
   padding: 125px 10%;
   background: var(--ink);
   color: var(--paper);
-}
-
 }
 
 .intro-section h2 {
@@ -371,7 +383,9 @@ a {
 }
 
 @keyframes marquee {
-  to { transform: translateX(-33.333%); }
+  to {
+    transform: translateX(-33.333%);
+  }
 }
 
 @keyframes reveal-up {
@@ -382,6 +396,17 @@ a {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes logo-reveal {
+  from {
+    opacity: 0;
+    transform: scale(.65) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
   }
 }
 
@@ -432,6 +457,13 @@ a {
     margin: 95px 0;
   }
 
+  .hero h1::before {
+    width: .43em;
+    height: .43em;
+    margin-right: .10em;
+    vertical-align: .03em;
+  }
+
   .hero-stamp {
     width: 75px;
     height: 75px;
@@ -455,6 +487,10 @@ a {
   .explore-section,
   .closing-section {
     padding: 85px 7%;
+  }
+
+  .intro-section {
+    margin-top: 32px;
   }
 
   .category-grid {
