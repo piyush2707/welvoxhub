@@ -1,0 +1,107 @@
+
+[
+  {
+    "id": "ai-study-buddy",
+    "title": "AI Study Buddy",
+    "category": "AI",
+    "difficulty": "Beginner",
+    "duration": "3–5 days",
+    "durationGroup": "short",
+    "description": "Create a study companion that turns notes into summaries, flashcards, and practice questions.",
+    "tools": ["HTML", "CSS", "JavaScript", "AI API (optional)"],
+    "skills": ["Prompt design", "Frontend basics", "Content structuring"],
+    "steps": ["Design a simple notes input screen.", "Build a summary and flashcard layout.", "Add sample question generation using templates.", "Optionally connect an AI API securely through a backend.", "Test with different subjects and improve the experience."],
+    "outcome": "A small learning assistant that helps students revise their notes."
+  },
+  {
+    "id": "personal-portfolio",
+    "title": "Personal Portfolio",
+    "category": "Coding",
+    "difficulty": "Beginner",
+    "duration": "3–5 days",
+    "durationGroup": "short",
+    "description": "Build a polished personal website to showcase your work, skills, and achievements.",
+    "tools": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    "skills": ["Responsive design", "Web fundamentals", "Visual storytelling"],
+    "steps": ["Choose a visual direction and colour palette.", "Create an introduction and about section.", "Add project cards with working links.", "Make the layout responsive.", "Publish the website using GitHub Pages."],
+    "outcome": "A public portfolio website you can share with employers and collaborators."
+  },
+  {
+    "id": "creator-content-planner",
+    "title": "Creator Content Planner",
+    "category": "Creator",
+    "difficulty": "Beginner",
+    "duration": "4–6 days",
+    "durationGroup": "short",
+    "description": "Design a simple workspace for planning content ideas, publishing dates, and post status.",
+    "tools": ["HTML", "CSS", "JavaScript", "LocalStorage"],
+    "skills": ["UI design", "Data organisation", "JavaScript basics"],
+    "steps": ["Design an idea capture form.", "Create a content calendar view.", "Add draft, planned, and published statuses.", "Save entries in browser storage.", "Test adding, editing, and deleting content."],
+    "outcome": "A personal content planning dashboard that works in the browser."
+  },
+  {
+    "id": "startup-validator",
+    "title": "Startup Idea Validator",
+    "category": "Business",
+    "difficulty": "Intermediate",
+    "duration": "1–2 weeks",
+    "durationGroup": "medium",
+    "description": "Create a guided checklist that helps founders examine a problem, audience, alternatives, and assumptions.",
+    "tools": ["HTML", "CSS", "JavaScript", "JSON"],
+    "skills": ["Product thinking", "Research", "Form design"],
+    "steps": ["Create a problem and audience questionnaire.", "Add sections for alternatives and competitors.", "Build an assumptions checklist.", "Generate a printable validation summary.", "Test the flow with a sample startup idea."],
+    "outcome": "A structured early-stage idea review tool, not a guarantee of market success."
+  },
+  {
+    "id": "design-system-kit",
+    "title": "Mini Design System",
+    "category": "Design",
+    "difficulty": "Intermediate",
+    "duration": "1–2 weeks",
+    "durationGroup": "medium",
+    "description": "Build a reusable collection of colours, typography, buttons, cards, and interface components.",
+    "tools": ["HTML", "CSS", "Figma (optional)"],
+    "skills": ["Visual design", "Consistency", "Component thinking"],
+    "steps": ["Choose a brand direction.", "Define colour and typography tokens.", "Design buttons, inputs, and cards.", "Create a component showcase page.", "Check contrast and responsive behaviour."],
+    "outcome": "A compact design system that can support future website projects."
+  },
+  {
+    "id": "resource-discovery",
+    "title": "Resource Discovery Directory",
+    "category": "Coding",
+    "difficulty": "Intermediate",
+    "duration": "2–3 weeks",
+    "durationGroup": "medium",
+    "description": "Create a searchable directory of useful tools, tutorials, communities, and learning resources.",
+    "tools": ["HTML", "CSS", "JavaScript", "JSON"],
+    "skills": ["Data modelling", "Search and filters", "Information architecture"],
+    "steps": ["Define resource categories and fields.", "Create a structured JSON catalogue.", "Build searchable resource cards.", "Add category and tag filters.", "Add source links and a clear review process."],
+    "outcome": "A curated resource directory with transparent source information."
+  },
+  {
+    "id": "creator-brand-studio",
+    "title": "Creator Brand Studio",
+    "category": "Creator",
+    "difficulty": "Advanced",
+    "duration": "5–7 weeks",
+    "durationGroup": "long",
+    "description": "Build a brand planning workspace for creators with audience notes, content pillars, and visual direction.",
+    "tools": ["HTML", "CSS", "JavaScript", "LocalStorage"],
+    "skills": ["Brand strategy", "UX design", "Frontend development"],
+    "steps": ["Create a creator profile setup.", "Add an audience definition worksheet.", "Build content pillar management.", "Create a visual moodboard area.", "Save and export a brand plan."],
+    "outcome": "A practical brand planning workspace for independent creators."
+  },
+  {
+    "id": "community-project-board",
+    "title": "Community Project Board",
+    "category": "Business",
+    "difficulty": "Advanced",
+    "duration": "5–8 weeks",
+    "durationGroup": "long",
+    "description": "Prototype a board where people can browse project concepts and find collaborators.",
+    "tools": ["HTML", "CSS", "JavaScript", "JSON", "Backend (future)"],
+    "skills": ["Product design", "Filtering", "Collaboration workflows"],
+    "steps": ["Design project listing and detail layouts.", "Create sample project records.", "Add category and skill filters.", "Prototype a local interest or bookmark action.", "Plan a secure backend before enabling real user submissions."],
+    "outcome": "A front-end prototype for a project collaboration community."
+  }
+]
