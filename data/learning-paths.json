@@ -1,0 +1,194 @@
+
+[
+  {
+    "id": "ai-foundations",
+    "title": "AI Foundations",
+    "category": "technology",
+    "level": "Beginner",
+    "duration": "3–4 weeks",
+    "stepsCount": 4,
+    "description": "Understand artificial intelligence, explore modern AI tools and learn how to use them responsibly.",
+    "steps": [
+      {
+        "title": "Understand AI fundamentals",
+        "description": "Learn what AI, machine learning and generative AI mean.",
+        "url": "https://www.ibm.com/think/topics/artificial-intelligence"
+      },
+      {
+        "title": "Explore machine learning",
+        "description": "Build a foundation in machine learning concepts.",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      },
+      {
+        "title": "Learn generative AI",
+        "description": "Explore generative AI concepts and applications.",
+        "url": "https://www.cloudskillsboost.google/paths/118"
+      },
+      {
+        "title": "Build a small AI project",
+        "description": "Choose a simple problem and experiment with an AI tool.",
+        "url": "https://huggingface.co/learn"
+      }
+    ]
+  },
+  {
+    "id": "web-development",
+    "title": "Web Development",
+    "category": "technology",
+    "level": "Beginner",
+    "duration": "6–8 weeks",
+    "stepsCount": 5,
+    "description": "Learn the building blocks of websites and publish your first responsive project.",
+    "steps": [
+      {
+        "title": "Learn HTML",
+        "description": "Understand page structure and semantic elements.",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+      },
+      {
+        "title": "Learn CSS",
+        "description": "Style layouts, typography and responsive interfaces.",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+      },
+      {
+        "title": "Learn JavaScript",
+        "description": "Understand variables, functions, events and browser logic.",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+      },
+      {
+        "title": "Build a project",
+        "description": "Create a website that solves a small real problem.",
+        "url": "https://web.dev/learn/"
+      },
+      {
+        "title": "Publish your website",
+        "description": "Learn how to publish a project with GitHub Pages.",
+        "url": "https://docs.github.com/en/pages"
+      }
+    ]
+  },
+  {
+    "id": "startup-builder",
+    "title": "Startup Builder",
+    "category": "business",
+    "level": "Beginner",
+    "duration": "4–6 weeks",
+    "stepsCount": 4,
+    "description": "Go from an early idea to customer research, a simple MVP and a first launch plan.",
+    "steps": [
+      {
+        "title": "Find a real problem",
+        "description": "Learn how to identify and understand customer problems.",
+        "url": "https://www.strategyzer.com/library"
+      },
+      {
+        "title": "Research your users",
+        "description": "Learn how to conduct useful customer interviews.",
+        "url": "https://www.ycombinator.com/library"
+      },
+      {
+        "title": "Create an MVP",
+        "description": "Understand how to test an idea with a minimum viable product.",
+        "url": "https://www.startupschool.org/"
+      },
+      {
+        "title": "Plan your launch",
+        "description": "Explore startup strategy and early growth resources.",
+        "url": "https://www.startupindia.gov.in/"
+      }
+    ]
+  },
+  {
+    "id": "content-creator",
+    "title": "Content Creator",
+    "category": "creative",
+    "level": "Beginner",
+    "duration": "3–5 weeks",
+    "stepsCount": 4,
+    "description": "Learn content strategy, storytelling, production and how to build a consistent publishing habit.",
+    "steps": [
+      {
+        "title": "Understand your audience",
+        "description": "Learn how to identify an audience and choose a content niche.",
+        "url": "https://creatoracademy.youtube.com/"
+      },
+      {
+        "title": "Learn storytelling",
+        "description": "Explore ways to structure clear and engaging stories.",
+        "url": "https://www.canva.com/designschool/"
+      },
+      {
+        "title": "Create content",
+        "description": "Learn creative workflows and production basics.",
+        "url": "https://www.adobe.com/learn"
+      },
+      {
+        "title": "Publish and improve",
+        "description": "Study platform guidance and improve using audience feedback.",
+        "url": "https://creators.instagram.com/"
+      }
+    ]
+  },
+  {
+    "id": "ui-ux-design",
+    "title": "UI/UX Design",
+    "category": "creative",
+    "level": "Beginner",
+    "duration": "4–6 weeks",
+    "stepsCount": 4,
+    "description": "Understand user experience, visual hierarchy, wireframes and interface design.",
+    "steps": [
+      {
+        "title": "Learn UX fundamentals",
+        "description": "Understand user needs and design thinking.",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "title": "Study visual design",
+        "description": "Explore layout, typography, contrast and hierarchy.",
+        "url": "https://www.interaction-design.org/literature"
+      },
+      {
+        "title": "Create wireframes",
+        "description": "Plan page structure and user flows.",
+        "url": "https://help.figma.com/"
+      },
+      {
+        "title": "Build a portfolio project",
+        "description": "Design and document a small interface concept.",
+        "url": "https://www.behance.net/"
+      }
+    ]
+  },
+  {
+    "id": "digital-marketing",
+    "title": "Digital Marketing",
+    "category": "business",
+    "level": "Beginner",
+    "duration": "4–5 weeks",
+    "stepsCount": 4,
+    "description": "Explore marketing fundamentals, search, analytics and content distribution.",
+    "steps": [
+      {
+        "title": "Understand marketing basics",
+        "description": "Learn audience, positioning and marketing fundamentals.",
+        "url": "https://skillshop.withgoogle.com/"
+      },
+      {
+        "title": "Learn search marketing",
+        "description": "Understand how search engines work and how SEO helps.",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      },
+      {
+        "title": "Explore analytics",
+        "description": "Learn how to measure digital performance.",
+        "url": "https://analytics.google.com/analytics/academy/"
+      },
+      {
+        "title": "Plan a campaign",
+        "description": "Create a simple campaign plan and define its goals.",
+        "url": "https://www.facebook.com/business/learn"
+      }
+    ]
+  }
+]
