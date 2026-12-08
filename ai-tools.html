@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Discover AI tools for creating, learning, researching and building with WelvoxHub.">
+  <title>AI Tools — WelvoxHub</title>
+  <link rel="stylesheet" href="assets/css/ai-tools.css">
+</head>
+<body>
+
+  <div class="ticker">
+    WELVOXHUB ✳ AI TOOLS ✳ DISCOVER WHAT'S POSSIBLE ✳
+  </div>
+
+  <header class="header">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="skills.html">Skills</a>
+      <a class="active" href="ai-tools.html">AI Tools</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">THE AI DISCOVERY DIRECTORY / 002</span>
+      <h1>Find your next<br><span>AI advantage.</span></h1>
+      <p>
+        Discover tools that help you think, create, research,
+        learn and build. One place to explore the AI ecosystem.
+      </p>
+      <div class="hero-note">
+        <span>TOOLS FOR EVERY POSSIBILITY</span>
+        <span>GLOBAL / 002</span>
+      </div>
+    </section>
+
+    <section class="directory">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE THE ECOSYSTEM</span>
+          <h2>AI tools<span>.</span></h2>
+        </div>
+        <span id="toolCount">Loading tools...</span>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search AI tools or capabilities..."
+          aria-label="Search AI tools"
+        >
+      </div>
+
+      <div class="filters">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="assistant">AI assistants</option>
+          <option value="research">Research</option>
+          <option value="coding">Coding</option>
+          <option value="creation">Image and creation</option>
+          <option value="platform">AI platforms</option>
+        </select>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+        <p class="message">Loading AI tools...</p>
+      </div>
+
+      <p class="message empty" id="emptyState" hidden>
+        No matching tools found. Try another search.
+      </p>
+
+      <p class="notice">
+        WelvoxHub is an independent discovery directory.
+        Tool names and trademarks belong to their respective owners.
+        Check each provider's website for current features, pricing
+        and availability.
+      </p>
+    </section>
+
+    <section class="closing">
+      <span class="eyebrow">YOUR NEXT DISCOVERY STARTS HERE</span>
+      <h2>Explore more.<br>Make more<span>.</span></h2>
+      <a href="explore.html">Explore WelvoxHub ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <span>DISCOVER. LEARN. CREATE. BUILD.</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+
+  <script src="assets/js/ai-tools.js"></script>
+</body>
+</html>
