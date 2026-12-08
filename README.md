@@ -4,7 +4,7 @@ Discover. Learn. Create. Build.
 
 A universe of skills, AI tools, opportunities, ideas and resources — all in one place.
 
-<img src="assets/Website.jpg" alt="Website " width="100%">
+<img src="assets/website.jpg" alt="website " width="100%">
 
 <p align="center">
   <a href="https://piyush2707.github.io/welvoxhub/">
