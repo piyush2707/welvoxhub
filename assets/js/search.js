@@ -68,7 +68,6 @@
     if (Array.isArray(item.skills)) extras.push(...item.skills);
 
     const category = text(item.category);
-    let url = safeUrl(item.url);
 
     if (config.type === "Skill") {
       extras.push(item.owner, item.type, item.sourceType);
@@ -80,33 +79,27 @@
 
     if (config.type === "Project") {
       extras.push(item.difficulty, item.duration, item.outcome);
-      url = "projects.html";
     }
 
     if (config.type === "Learning") {
       extras.push(item.level, item.duration);
-      url = "learning.html";
     }
 
-    if (!url) url = config.page;
-
-    const searchText = [
-      title,
-      description,
-      category,
-      ...extras
-    ].filter(Boolean).join(" ").toLowerCase();
-
     return {
-      id: config.type.toLowerCase().replace(/\s+/g, "-") +
-        "-" + (text(item.id) || index),
+      id: text(item.id),
+      fallbackId: String(index),
       title,
       description,
       type: config.type,
       category,
-      url,
+      originalUrl: safeUrl(item.url),
       source: text(item.owner || item.sourceType || category || config.type),
-      searchText
+      searchText: [
+        title,
+        description,
+        category,
+        ...extras
+      ].filter(Boolean).join(" ").toLowerCase()
     };
   }
 
@@ -126,6 +119,20 @@
     return data
       .map((item, index) => makeResource(item, config, index))
       .filter(Boolean);
+  }
+
+  function getDetailUrl(resource) {
+    const params = new URLSearchParams();
+
+    params.set("type", resource.type);
+
+    if (resource.id) {
+      params.set("id", resource.id);
+    } else {
+      params.set("name", resource.title);
+    }
+
+    return "resource.html?" + params.toString();
   }
 
   function createCard(resource, index) {
@@ -161,13 +168,8 @@
 
     const link = document.createElement("a");
     link.className = "card-open";
-    link.href = resource.url;
-    link.textContent = "Explore ↗";
-
-    if (/^https?:\/\//i.test(resource.url)) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
+    link.href = getDetailUrl(resource);
+    link.textContent = "View details ↗";
 
     bottom.append(source, link);
     article.append(top, title, description, bottom);
