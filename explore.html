@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Explore skills, AI tools, learning resources and opportunities on WelvoxHub.">
+  <title>Explore — WelvoxHub</title>
+  <link rel="stylesheet" href="assets/css/explore.css">
+</head>
+<body>
+
+  <div class="top-strip">
+    <span>WELVOXHUB ✳ YOUR NEXT DISCOVERY STARTS HERE ✳</span>
+  </div>
+
+  <header class="explore-header">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <nav>
+      <a class="active" href="explore.html">Explore</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html">Home ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="explore-hero">
+      <span class="eyebrow">THE DISCOVERY SPACE / 001</span>
+      <h1>Explore<br><span>possibility.</span></h1>
+      <p>
+        Find the resources, tools and opportunities
+        that move your next idea forward.
+      </p>
+
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search skills, tools, learning..."
+          aria-label="Search discovery categories"
+        >
+        <span class="search-hint">SEARCH</span>
+      </div>
+    </section>
+
+    <section class="directory">
+      <div class="directory-heading">
+        <div>
+          <span class="eyebrow">FIND YOUR DIRECTION</span>
+          <h2>Choose your next path<span>.</span></h2>
+        </div>
+        <span class="result-count" id="resultCount">6 DISCOVERIES</span>
+      </div>
+
+      <div class="filters" aria-label="Filter categories">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="build">Build</button>
+        <button class="filter" data-filter="learn">Learn</button>
+        <button class="filter" data-filter="create">Create</button>
+        <button class="filter" data-filter="grow">Grow</button>
+      </div>
+
+      <div class="discovery-grid" id="discoveryGrid">
+
+        <article class="discovery-card dark"
+          data-category="build"
+          data-search="skills github agent developer coding workflows resources">
+          <span class="card-meta">01 / BUILD</span>
+          <span class="card-icon">✳</span>
+          <div>
+            <h3>Skills &<br>Resources</h3>
+            <p>Useful skills, GitHub projects and agent workflows.</p>
+            <a href="skills.html">Explore skills ↗</a>
+          </div>
+        </article>
+
+        <article class="discovery-card lime"
+          data-category="build"
+          data-search="artificial intelligence ai tools software productivity automation">
+          <span class="card-meta">02 / DISCOVER</span>
+          <span class="card-icon">✳</span>
+          <div>
+            <h3>AI Tools</h3>
+            <p>Explore tools for thinking, creating and building.</p>
+            <a href="#future">Explore tools ↗</a>
+          </div>
+        </article>
+
+        <article class="discovery-card red"
+          data-category="learn"
+          data-search="students education scholarships internships courses">
+          <span class="card-meta">03 / LEARN</span>
+          <span class="card-icon">✳</span>
+          <div>
+            <h3>Student<br>Hub</h3>
+            <p>Learning resources, scholarships and internships.</p>
+            <a href="#future">Explore student hub ↗</a>
+          </div>
+        </article>
+
+        <article class="discovery-card light"
+          data-category="grow"
+          data-search="startup entrepreneur founder business ideas marketing">
+          <span class="card-meta">04 / GROW</span>
+          <span class="card-icon">✳</span>
+          <div>
+            <h3>Startup<br>Hub</h3>
+            <p>Resources to shape and grow your next venture.</p>
+            <a href="#future">Explore startup hub ↗</a>
+          </div>
+        </article>
+
+        <article class="discovery-card light"
+          data-category="create"
+          data-search="creator content video design images social media">
+          <span class="card-meta">05 / CREATE</span>
+          <span class="card-icon">✳</span>
+          <div>
+            <h3>Creator<br>Hub</h3>
+            <p>Creative tools, workflows and inspiration.</p>
+            <a href="#future">Explore creator hub ↗</a>
+          </div>
+        </article>
+
+        <article class="discovery-card dark"
+          data-category="grow"
+          data-search="opportunities jobs hackathons grants remote internships">
+          <span class="card-meta">06 / ADVANCE</span>
+          <span class="card-icon">✳</span>
+          <div>
+            <h3>Opportunity<br>Radar</h3>
+            <p>Discover opportunities to take your next step.</p>
+            <a href="#future">Explore opportunities ↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        No discoveries found. Try another search.
+      </p>
+    </section>
+
+    <section class="future-section" id="future">
+      <span class="eyebrow">MORE IS ON THE WAY</span>
+      <h2>Discovery has<br>no finish line<span>.</span></h2>
+      <p>
+        We're building a growing collection of useful resources
+        for curious people everywhere.
+      </p>
+      <a href="index.html">Back to WelvoxHub ↗</a>
+    </section>
+  </main>
+
+  <footer class="explore-footer">
+    <a class="brand" href="index.html">welvox<span>hub.</span></a>
+    <span>DISCOVER. LEARN. CREATE. BUILD.</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+
+  <script src="assets/js/explore.js"></script>
+</body>
+</html>
