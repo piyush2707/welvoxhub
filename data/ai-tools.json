@@ -19,6 +19,12 @@
     "url": "https://gemini.google.com/"
   },
   {
+    "name": "Orkas",
+    "category": "assistant",
+    "description": "An open-source desktop workspace where a Commander coordinates specialist agents to turn selected project sources into briefs, editable documents and presentations.",
+    "url": "https://orkas.ai/?source=gh_welvoxhub"
+  },
+  {
     "name": "Perplexity",
     "category": "research",
     "description": "An AI-powered search and research service for exploring questions and finding sources.",
